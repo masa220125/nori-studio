@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>規 — NORI｜ご依頼ガイドライン・利用規約設計室</title>
+  <meta name="description" content="個人依頼の利用範囲（OK/NG）・修正規定・キャンセル条件・AI学習禁止などを1枚の端正な和モダン規約シート＆同意確認URLに組版。登録不要・ブラウザ完結のデジタル文具。" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2318181B'/%3E%3Crect x='10' y='10' width='44' height='44' rx='3' fill='none' stroke='%23B53324' stroke-width='3'/%3E%3Ctext x='32' y='41' font-size='26' text-anchor='middle' fill='%23FAF9F6' font-family='serif' font-weight='bold'%3E%E8%A6%8F%3C/text%3E%3C/svg%3E"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-studio: #EFECE6;
+      --bg-panel: #FAF9F6;
+      --ink-main: #18181B;
+      --ink-sub: #52525B;
+      --ink-muted: #8E8D8A;
+      --border-hairline: #E2DFD9;
+      --border-strong: #27272A;
+      --vermilion: #B53324;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-main);
+      background-color: var(--bg-studio);
+      overflow-x: hidden;
+    }
+
+    .font-mincho {
+      font-family: 'Shippori Mincho', serif;
+    }
+
+    .font-mono-num {
+      font-family: 'DM Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 1023px) {
+      input[type="text"],
+      textarea,
+      select {
+        font-size: 16px !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CFCBC3;
+      border-radius: 2px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9E9A91;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .studio-canvas-area {
+      background-color: #E7E4DD;
+      background-image: radial-gradient(#C7C3B9 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .nori-input {
+      width: 100%;
+      background-color: #FFFFFF;
+      border: 1px solid #DFDCD5;
+      border-radius: 3px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      color: #18181B;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .nori-input:focus {
+      outline: none;
+      border-color: #18181B;
+      background-color: #FFFFFF;
+    }
+
+    .nori-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #52525B;
+      margin-bottom: 4px;
+    }
+
+    .nori-tab {
+      position: relative;
+      padding: 11px 2px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #71717A;
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+    .nori-tab:hover {
+      color: #18181B;
+    }
+    .nori-tab.active {
+      color: #18181B;
+      font-weight: 600;
+    }
+    .nori-tab.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: #18181B;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 3px;
+      background: #DCD8D0;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #18181B;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      cursor: pointer;
+    }
+
+    #previewCanvas {
+      box-shadow: 0 18px 46px -12px rgba(24, 24, 27, 0.22), 0 2px 6px -1px rgba(24, 24, 27, 0.08);
+      transition: width 0.18s ease, height 0.18s ease;
+    }
+
+    /* クライアント同意確認専用ビューアモード */
+    body.is-client-viewer #studioHeader,
+    body.is-client-viewer #studioWorkspace {
+      display: none !important;
+    }
+    body.is-client-viewer {
+      height: auto !important;
+      overflow-y: auto !important;
+    }
+    body.is-client-viewer #clientViewerRoot {
+      display: block !important;
+    }
+  </style>
+</head>
+<body class="lg:h-screen lg:overflow-hidden flex flex-col">
+
+  <!-- ==================== TOP STUDIO ACTION BAR ==================== -->
+  <header id="studioHeader" class="min-h-[52px] bg-[#FAF9F6] border-b border-[#E2DFD9] px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 shrink-0 z-20 sticky top-0">
+    <!-- Left: Brand Mark (ポータルサイトへ戻る導線付き) -->
+    <a href="https://creativela-portal.creativela.workers.dev/" title="CreativeLA トップへ戻る" class="flex items-center gap-2 min-w-0 group">
+      <div class="w-6 h-6 bg-zinc-900 group-hover:bg-[#B53324] text-[#FAF9F6] font-mincho text-xs flex items-center justify-center rounded-[2px] tracking-widest shrink-0 transition">規</div>
+      <div class="flex items-baseline gap-2 min-w-0">
+        <span class="font-mincho font-semibold text-sm tracking-[0.14em] text-zinc-900 whitespace-nowrap">規 — NORI</span>
+        <span class="hidden xl:inline-block text-[11px] text-zinc-500 border-l border-zinc-300 pl-2.5 tracking-wider whitespace-nowrap">ご依頼ガイドライン・利用規約設計室</span>
+      </div>
+    </a>
+
+    <!-- Center: Aspect Ratio Quick Switcher Pills -->
+    <div id="topRatioPills" class="hidden md:flex items-center bg-[#EFECE6] p-0.5 rounded-[4px] border border-[#DFDCD5]"></div>
+
+    <!-- Right: Actions -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <a href="#previewSection" class="lg:hidden inline-flex items-center text-[11px] font-medium text-zinc-700 bg-[#EFECE6] border border-[#DFDCD5] px-2 py-1.5 rounded-[3px] whitespace-nowrap">
+        プレビュー ↓
+      </a>
+
+      <button id="btnOpenShareModal" type="button" class="inline-flex items-center gap-1 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-[#B53324]/40 bg-[#FDF6F5] text-[#96271B] hover:bg-[#B53324] hover:text-white whitespace-nowrap transition" title="クライアント同意確認URLの発行・DM依頼テンプレートのコピー">
+        <span>同意URL・DM文</span>
+      </button>
+
+      <button id="btnReset" type="button" title="初期状態にリセット" class="text-[11px] text-zinc-500 hover:text-zinc-900 px-1.5 sm:px-2 py-1.5 rounded-[3px] whitespace-nowrap transition">
+        初期化
+      </button>
+
+      <div class="h-4 w-[1px] bg-zinc-300 hidden sm:block"></div>
+
+      <button id="btnOpenProModal" type="button" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-zinc-300 bg-white text-zinc-800 hover:border-zinc-800 whitespace-nowrap transition">
+        <span id="proBadgeDot" class="w-1.5 h-1.5 rounded-full bg-amber-700 shrink-0"></span>
+        <span id="proBadgeText">PRO解除</span>
+      </button>
+
+      <button id="btnBatchExportTop" type="button" title="全4サイズ一括書き出し (PRO)" class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1.5 rounded-[3px] border border-zinc-800 text-zinc-900 bg-white hover:bg-zinc-100 whitespace-nowrap transition">
+        <span>全4サイズ一括</span>
+        <span id="topBatchProTag" class="text-[9px] font-mono px-1 py-0.2 bg-zinc-900 text-white rounded-[2px]">PRO</span>
+      </button>
+
+      <button id="btnExportPng" type="button" class="bg-zinc-900 hover:bg-zinc-800 text-[#FAF9F6] text-[11px] sm:text-xs font-medium px-2.5 sm:px-3.5 py-1.5 rounded-[3px] inline-flex items-center gap-1.5 whitespace-nowrap transition">
+        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>PNG出力</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SPLIT WORKSPACE ==================== -->
+  <div id="studioWorkspace" class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
+
+    <!-- LEFT CONTROL PANEL -->
+    <aside class="w-full lg:w-[435px] bg-[#FAF9F6] border-b lg:border-b-0 lg:border-r border-[#E2DFD9] flex flex-col shrink-0 lg:h-full">
+
+      <!-- Mobile Aspect Ratio Switcher -->
+      <div class="flex md:hidden items-center justify-between gap-1 px-3 py-2 bg-[#EFECE6] border-b border-[#E2DFD9] overflow-x-auto no-scrollbar" id="mobileRatioPills"></div>
+
+      <!-- Quiet 4-Tab Navigation -->
+      <nav class="px-3.5 sm:px-4 border-b border-[#E2DFD9] flex items-center justify-between gap-3 bg-[#FAF9F6] shrink-0 overflow-x-auto no-scrollbar">
+        <button type="button" data-tab="tab-basic" class="nori-tab active">1. 基本・かんたん生成</button>
+        <button type="button" data-tab="tab-perm" class="nori-tab">2. 許諾(OK/NG)一覧</button>
+        <button type="button" data-tab="tab-clauses" class="nori-tab">3. 規約条項・依頼枠</button>
+        <button type="button" data-tab="tab-design" class="nori-tab">4. 朱印・装丁デザイン</button>
+      </nav>
+
+      <!-- Scrollable Inspector Body -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
+
+        <!-- ==================== TAB 1: 基本・かんたん生成 ==================== -->
+        <div id="tab-basic" class="tab-pane space-y-6">
+
+          <!-- 1-Click Industry Presets -->
+          <section class="space-y-2.5">
+            <span class="nori-label mb-0">業種別ガイドライン雛形（ワンクリック読込）</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <button type="button" data-preset="illust" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition">
+                <span class="block text-[11.5px] font-semibold text-zinc-900">イラスト・Live2D規約</span>
+                <span class="block text-[10px] text-zinc-500 mt-0.5">著作権・AI学習禁止・商用範囲</span>
+              </button>
+              <button type="button" data-preset="design" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition">
+                <span class="block text-[11.5px] font-semibold text-zinc-900">デザイン・動画・Web制作</span>
+                <span class="block text-[10px] text-zinc-500 mt-0.5">修正回数・元データ・キャンセル</span>
+              </button>
+              <button type="button" data-preset="writing" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition">
+                <span class="block text-[11.5px] font-semibold text-zinc-900">文章・シナリオ・鑑定相談</span>
+                <span class="block text-[10px] text-zinc-500 mt-0.5">秘密保持・クレジット・免責規定</span>
+              </button>
+              <button type="button" data-preset="craft" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition">
+                <span class="block text-[11.5px] font-semibold text-zinc-900">ハンドメイド・オーダー物販</span>
+                <span class="block text-[10px] text-zinc-500 mt-0.5">返品交換・個体差・発送ポリシー</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Instant Clause Builder ("選ぶだけで丁寧な規約文を自動生成") -->
+          <section class="border border-[#DCD8D0] bg-white rounded-[3px] p-3.5 space-y-3">
+            <div>
+              <h3 class="text-xs font-semibold text-zinc-900 tracking-wide">かんたん規約文メーカー（選ぶだけで自動作文）</h3>
+              <p class="text-[10.5px] text-zinc-500 mt-0.5">条件を選んでボタンを押すと、角の立たない丁寧な規約条項・許諾表へ一括反映します</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10.5px] font-medium text-zinc-600 mb-0.5">お支払いタイミング</label>
+                <select id="wizPayment" class="nori-input text-xs py-1">
+                  <option value="prepaid">全額先払い（着手前）</option>
+                  <option value="split">着手金50%＋納品時50%</option>
+                  <option value="platform">仲介サイト規約に準拠</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-medium text-zinc-600 mb-0.5">無料修正（リテイク）</label>
+                <select id="wizRevision" class="nori-input text-xs py-1">
+                  <option value="2">ラフ段階で2回まで無料</option>
+                  <option value="1">初稿確認時に1回まで無料</option>
+                  <option value="3">合計3回まで無料対応</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-medium text-zinc-600 mb-0.5">商用・収益化利用</label>
+                <select id="wizCommercial" class="nori-input text-xs py-1">
+                  <option value="extra">要事前相談（追加+50%目安）</option>
+                  <option value="included">基本料金内で商用利用OK</option>
+                  <option value="ng">個人利用のみ（商用不可）</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10.5px] font-medium text-zinc-600 mb-0.5">AI学習・二次配布</label>
+                <select id="wizAiPolicy" class="nori-input text-xs py-1">
+                  <option value="strict">生成AI学習・二次配布は全面禁止</option>
+                  <option value="standard">無断転載・自作発言・再配布禁止</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-0.5">
+              <button id="btnRunWizard" type="button" class="bg-zinc-900 hover:bg-zinc-800 text-white text-[11.5px] font-medium px-3.5 py-1.5 rounded-[3px] transition">
+                この条件で丁寧な規約文を生成して反映
+              </button>
+            </div>
+          </section>
+
+          <!-- Sheet Header & Identity -->
+          <section class="space-y-3">
+            <div class="border-b border-[#E5E2DC] pb-1.5">
+              <h3 class="text-xs font-semibold text-zinc-900 tracking-wider">表題・屋号・改定ステータス</h3>
+            </div>
+
+            <div>
+              <label class="nori-label">ガイドライン表題（英文・和文見出し）</label>
+              <input type="text" id="inpDocHeading" class="nori-input" placeholder="TERMS & COMMISSION GUIDELINES" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="nori-label">メイン見出し・屋号</label>
+                <input type="text" id="inpBrandTitle" class="nori-input" placeholder="ご依頼ガイドライン｜ATELIER HAKU" />
+              </div>
+              <div>
+                <label class="nori-label">対象範囲・サブタイトル</label>
+                <input type="text" id="inpBrandSubtitle" class="nori-input" placeholder="個人様・活動者様向け 制作規約およびご依頼方法のご案内" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="nori-label">右上ステータス・改定日バッジ</label>
+                <input type="text" id="inpBadgeLabel" class="nori-input text-xs" placeholder="ご依頼前必読 ／ 2026.12 改定" />
+              </div>
+              <div>
+                <label class="nori-label">連絡先・受付窓口表記</label>
+                <input type="text" id="inpContactId" class="nori-input text-xs font-mono-num" placeholder="X: @haku_illust  |  DM・ココナラ受付" />
+              </div>
+            </div>
+
+            <div>
+              <label class="nori-label">下部同意ポリシー（フッター明記文）</label>
+              <input type="text" id="inpAgreementNote" class="nori-input text-xs" placeholder="ご依頼のお申し込み確定をもって、本ガイドラインの記載事項に同意いただいたものとみなします。" />
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ==================== TAB 2: 許諾(OK/NG)一覧 ==================== -->
+        <div id="tab-perm" class="tab-pane hidden space-y-5">
+          <section class="space-y-3">
+            <div class="flex items-center justify-between border-b border-[#E5E2DC] pb-1.5">
+              <div>
+                <h3 class="text-xs font-semibold text-zinc-900 tracking-wider">利用範囲・禁止事項マトリクス（◯ / △ / ✕）</h3>
+                <p class="text-[10.5px] text-zinc-500 mt-0.5">依頼者が最も迷いやすい使用範囲を一目で誤解なく伝えます（最大8項目）</p>
+              </div>
+              <button id="btnAddPerm" type="button" class="text-[11px] font-medium bg-zinc-900 text-white hover:bg-zinc-800 px-2.5 py-1 rounded-[3px] shrink-0 whitespace-nowrap transition">
+                ＋ 項目追加
+              </button>
+            </div>
+
+            <div id="permListEditor" class="space-y-2"></div>
+          </section>
+        </div>
+
+        <!-- ==================== TAB 3: 規約条項・依頼枠 ==================== -->
+        <div id="tab-clauses" class="tab-pane hidden space-y-6">
+
+          <!-- Numbered Clauses -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between border-b border-[#E5E2DC] pb-1.5">
+              <div>
+                <h3 class="text-xs font-semibold text-zinc-900 tracking-wider">重要規約・お取引条件（条項リスト）</h3>
+                <p class="text-[10.5px] text-zinc-500 mt-0.5">無料版は4条項まで・PRO版は最大6条項まで組版できます</p>
+              </div>
+              <button id="btnAddClause" type="button" class="text-[11px] font-medium bg-zinc-900 text-white hover:bg-zinc-800 px-2.5 py-1 rounded-[3px] shrink-0 whitespace-nowrap transition">
+                ＋ 条項追加
+              </button>
+            </div>
+
+            <div id="clauseListEditor" class="space-y-2.5"></div>
+          </section>
+
+          <!-- DM Request Hearing Items -->
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between border-b border-[#E5E2DC] pb-1.5">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" id="chkShowTemplateBox" class="accent-zinc-900" checked />
+                <span class="text-xs font-semibold text-zinc-900 tracking-wider">ご依頼時の記載項目（ヒアリング欄）を掲載</span>
+              </label>
+            </div>
+            <p class="text-[11px] text-zinc-500">改行区切りで入力すると、画像内の案内枠および「DMコピペ用テンプレート・同意URL」に自動連動します。</p>
+            <textarea id="inpRequestItems" rows="4" class="nori-input text-xs leading-relaxed" placeholder="① ご希望のメニュー・使用用途（商用有無）&#10;② ご希望納期・ご予算の目安&#10;③ 参考資料・キャラクターやイメージ詳細&#10;④ 制作実績としての公開可否（公開時期の希望）"></textarea>
+          </section>
+
+        </div>
+
+        <!-- ==================== TAB 4: 朱印・装丁デザイン ==================== -->
+        <div id="tab-design" class="tab-pane hidden space-y-6">
+
+          <!-- Traditional Vermilion Square Seal (落款角印) -->
+          <section class="space-y-3">
+            <div class="flex items-center justify-between border-b border-[#E5E2DC] pb-1.5">
+              <h3 class="text-xs font-semibold text-zinc-900 tracking-wider">朱印・落款ハンコ刻印（角印）</h3>
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-600 cursor-pointer">
+                <input type="checkbox" id="chkShowSeal" class="accent-zinc-900" checked />
+                <span>角印を押す</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 items-end">
+              <div>
+                <label class="nori-label">角印の文字（1〜4文字）</label>
+                <input type="text" id="inpSealText" maxlength="4" class="nori-input font-mincho text-center tracking-widest font-semibold" placeholder="白石之印" />
+              </div>
+              <div class="text-[10.5px] text-zinc-500 leading-snug pb-1">
+                ※4文字入れると伝統的な右上→左下の篆書風2×2配列で自動刻印されます。
+              </div>
+            </div>
+          </section>
+
+          <!-- 8 Editorial Themes (100% Matched with HAKU) -->
+          <section class="space-y-2.5">
+            <div class="flex items-center justify-between border-b border-[#E5E2DC] pb-1.5">
+              <h3 class="text-xs font-semibold text-zinc-900 tracking-wider">装丁テーマ（『箔 — HAKU』完全連動・全8種）</h3>
+              <span class="text-[10.5px] text-zinc-500">PROテーマも試用可</span>
+            </div>
+            <div id="themeSelectorGrid" class="grid grid-cols-2 gap-2"></div>
+          </section>
+
+          <!-- Typography, Border & Grain -->
+          <section class="space-y-3.5">
+            <div class="border-b border-[#E5E2DC] pb-1.5">
+              <h3 class="text-xs font-semibold text-zinc-900 tracking-wider">書体・飾り罫線・和紙粒子</h3>
+            </div>
+
+            <div>
+              <label class="nori-label">書体ムード</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-font="mincho" class="font-mood-btn py-2 px-3 text-xs border rounded-[3px] font-mincho transition">
+                  明朝モダン（品格）
+                </button>
+                <button type="button" data-font="gothic" class="font-mood-btn py-2 px-3 text-xs border rounded-[3px] transition">
+                  ゴシック端正（明快）
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="nori-label">外枠の罫線スタイル</label>
+              <select id="selBorderStyle" class="nori-input text-xs">
+                <option value="double">二重飾り罫線 ＋ 四隅角印（HAKU共通）</option>
+                <option value="hairline">極細単線フレーム</option>
+                <option value="none">余白のみ（罫線なし）</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="nori-label mb-0">和紙・印刷粒子テクスチャ濃度</label>
+                <span id="lblGrainVal" class="font-mono-num text-[11px] text-zinc-500">35%</span>
+              </div>
+              <input type="range" id="rngPaperGrain" min="0" max="100" step="5" value="35" class="w-full" />
+            </div>
+
+            <!-- PRO Tools -->
+            <div class="pt-2 border-t border-[#E5E2DC] space-y-3">
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="text-xs text-zinc-800 flex items-center gap-1.5">
+                  <span>下部クレジット刻印を非表示</span>
+                  <span class="text-[9.5px] font-mono px-1.5 py-0.5 bg-zinc-900 text-white rounded-[2px]">PRO</span>
+                </span>
+                <input type="checkbox" id="chkHideWatermark" class="accent-zinc-900" />
+              </label>
+
+              <button id="btnBatchExportPanel" type="button" class="w-full py-2.5 px-3 border border-zinc-900 bg-white hover:bg-zinc-900 hover:text-white text-zinc-900 text-xs font-medium rounded-[3px] flex items-center justify-center gap-2 transition">
+                <span>全4サイズ（X・正方形・縦長・note）一括書き出し</span>
+                <span class="text-[9.5px] font-mono px-1.5 py-0.5 bg-zinc-200 text-zinc-900 rounded-[2px]">PRO</span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button id="btnSaveJson" type="button" class="py-2 px-3 border border-[#DFDCD5] bg-white hover:border-zinc-700 text-xs font-medium text-zinc-800 rounded-[3px] transition">
+                  JSON保存 (PRO)
+                </button>
+                <label class="py-2 px-3 border border-[#DFDCD5] bg-white hover:border-zinc-700 text-xs font-medium text-zinc-800 rounded-[3px] text-center cursor-pointer transition">
+                  <span>JSON読込 (PRO)</span>
+                  <input type="file" id="inputLoadJson" accept=".json,application/json" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Privacy Notice -->
+            <div class="p-3 bg-white border border-[#E2DFD9] rounded-[3px] text-[10.5px] text-zinc-500 leading-relaxed">
+              <strong>プライバシー安心設計：</strong>入力された規約内容や設定はすべてお使いのブラウザ内でのみ処理され、外部サーバーへ送信・保存されません。また、同意確認用URLを発行した場合はURL自体に規約データが含まれるため、URLを知る人全員が閲覧できます。
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT LIVE HIGH-DPI CANVAS PREVIEW -->
+    <main id="previewSection" class="flex-1 studio-canvas-area flex flex-col overflow-hidden min-h-[430px]">
+
+      <!-- Quiet Canvas Spec & Zoom Control Strip -->
+      <div class="h-10 px-4 bg-[#FAF9F6]/85 backdrop-blur-sm border-b border-black/5 flex items-center justify-between shrink-0 z-10">
+        <div class="flex items-center gap-2 text-[11px] text-zinc-600 overflow-hidden">
+          <span id="lblSpecResolution" class="font-mono-num font-medium text-zinc-900 whitespace-nowrap">1920 × 1080 px</span>
+          <span class="text-zinc-300">|</span>
+          <span id="lblSpecTheme" class="truncate">白銀 — SHIROGANE</span>
+          <span id="badgeProTrial" class="hidden ml-1.5 text-[10px] bg-amber-900 text-amber-50 px-2 py-0.5 rounded-[2px] shrink-0">
+            PRO試用プレビュー中
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnZoomFit" type="button" class="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-zinc-900 text-white font-medium whitespace-nowrap">全体表示</button>
+          <button id="btnZoomLarge" type="button" class="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-white text-zinc-700 border border-zinc-300 hover:border-zinc-700 whitespace-nowrap">拡大検版</button>
+        </div>
+      </div>
+
+      <!-- Canvas Scrollable Stage -->
+      <div id="canvasStage" class="flex-1 overflow-auto flex items-center justify-center p-5 sm:p-9">
+        <canvas id="previewCanvas" class="bg-white"></canvas>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ==================== CLIENT AGREEMENT WEB VIEWER (#g=...) ==================== -->
+  <div id="clientViewerRoot" class="hidden min-h-screen py-8 px-4 sm:px-6">
+    <div id="viewerTestReturnBanner" class="hidden max-w-2xl mx-auto mb-4 bg-zinc-900 text-white px-4 py-2.5 rounded-[4px] flex items-center justify-between text-xs shadow-md">
+      <span>依頼者（クライアント）が開いたときの同意確認ページをテスト表示中です</span>
+      <button id="btnExitViewerTest" type="button" class="px-3 py-1 bg-white text-zinc-900 font-semibold rounded-[3px]">← 設計室に戻る</button>
+    </div>
+
+    <article id="viewerCard" class="max-w-2xl mx-auto border shadow-xl p-6 sm:p-10 space-y-7 rounded-[3px]">
+      <!-- Populated dynamically when viewing #g=... or testing -->
+    </article>
+  </div>
+
+  <!-- ==================== SHARE URL & DM TEMPLATE MODAL ==================== -->
+  <div id="shareModal" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#FAF9F6] border border-[#D6D3CD] rounded-[4px] max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-mono-num tracking-widest uppercase text-[#B53324] font-medium">CLIENT AGREEMENT &amp; DM TEMPLATE</span>
+          <h2 class="font-mincho font-semibold text-base sm:text-lg text-zinc-900 mt-0.5">同意確認付きWeb規約URL ＆ DM依頼テンプレ</h2>
+        </div>
+        <button id="btnCloseShareModal" type="button" class="text-zinc-400 hover:text-zinc-900 p-1">✕</button>
+      </div>
+
+      <!-- 1. Agreement Web URL -->
+      <div class="bg-white border border-[#E2DFD9] rounded-[3px] p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-zinc-900">① クライアント送付用「同意チェック付きWeb規約URL」</span>
+          <span class="text-[10px] px-2 py-0.5 bg-emerald-50 text-emerald-900 border border-emerald-200 rounded-[2px] shrink-0">トラブル防止</span>
+        </div>
+        <p class="text-[11px] text-zinc-600 leading-relaxed">
+          XのプロフィールやDMにこのURLを貼ると、依頼者がスマホで規約を読み、<strong>「規約に同意する」にチェックを入れて依頼用テンプレートをワンタップでコピー</strong>できます。<br />
+          <span class="text-[10px] text-zinc-400">※URL自体に規約内容が含まれるため、URLを知る人全員が閲覧できます。</span>
+        </p>
+        <input type="text" id="inpGeneratedUrl" readonly class="nori-input font-mono-num text-[11px] bg-[#FAF9F6]" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="btnCopyAgreementUrl" type="button" class="py-2 px-3 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-[3px] transition">
+            同意確認URLをコピー
+          </button>
+          <button id="btnPreviewAgreementPage" type="button" class="py-2 px-3 border border-zinc-400 bg-white hover:border-zinc-900 text-zinc-900 text-xs font-medium rounded-[3px] transition">
+            依頼者側の画面をテスト表示
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Plain Text DM Template -->
+      <div class="bg-white border border-[#E2DFD9] rounded-[3px] p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-zinc-900">② note・ココナラ・X固定に貼れるテキスト版テンプレ</span>
+          <button id="btnCopyPlainTemplate" type="button" class="text-[11px] font-medium text-[#B53324] underline hover:opacity-80">テキスト全文をコピー</button>
+        </div>
+        <textarea id="txtPlainDmTemplate" rows="6" readonly class="nori-input text-[11px] leading-relaxed bg-[#FAF9F6]"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRO PASSCODE & NOTE PURCHASE MODAL ==================== -->
+  <div id="proModal" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#FAF9F6] border border-[#D6D3CD] rounded-[4px] max-w-md w-full p-6 shadow-2xl space-y-5">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 bg-zinc-900 text-white font-mincho text-[11px] flex items-center justify-center rounded-[2px]">規</span>
+            <h2 class="font-mincho font-semibold text-base text-zinc-900 tracking-wider">規 — NORI｜PRO設計室 ライセンス解除</h2>
+          </div>
+          <p class="text-xs text-zinc-600 mt-1.5 leading-relaxed">
+            買い切りパスコード（またはCreativeLA全ツール共通パス）を入力すると、『箔 — HAKU』とお揃いの全8種装丁・一括出力・クレジット消去が永続解放されます。
+          </p>
+        </div>
+        <button id="btnCloseProModal" type="button" class="text-zinc-400 hover:text-zinc-900 p-1">✕</button>
+      </div>
+
+      <div class="bg-white border border-[#E2DFD9] rounded-[3px] p-3.5 space-y-2">
+        <div class="text-[11.5px] font-semibold text-zinc-900 tracking-wide">PRO版で解放されるすべての機能</div>
+        <ul class="space-y-1.5 text-[11.5px] text-zinc-600 list-disc list-inside">
+          <li>『箔 — HAKU』と完全連動する職人装丁テーマ全8種</li>
+          <li>スマホ縦長・Lit.link（1080×1920）＆ note見出し（1280×670）出力</li>
+          <li>ワンクリック「全4サイズ一括連番PNG書き出し」</li>
+          <li>重要規約の最大6条項拡張 ＆ JSONプロジェクト保存・読込</li>
+          <li>画像および同意確認URLの下部クレジット刻印を非表示</li>
+        </ul>
+      </div>
+
+      <div id="proUnlockedBanner" class="hidden bg-emerald-950 text-emerald-50 rounded-[3px] p-3.5 text-xs leading-relaxed">
+        PROライセンス認証済みです。すべての装丁テーマ・全4サイズ一括出力・最大6条項・クレジット消去を制限なくご利用いただけます。
+      </div>
+
+      <div id="proUnlockFormArea" class="space-y-4">
+        <a id="btnPurchaseNoteModal" href="https://note.com/masa_ai25/n/n8f8dbcd856e3" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-[3px] flex items-center justify-center gap-2 transition">
+          <span>PRO版パスコードを入手（note）</span>
+          <span>↗</span>
+        </a>
+
+        <div class="border-t border-[#E2DFD9] pt-3.5 space-y-2">
+          <label class="nori-label">購入済みパスコードを入力して解除</label>
+          <div class="flex gap-2">
+            <input type="text" id="inpPasscode" class="nori-input font-mono-num tracking-wider uppercase" placeholder="NORI-XXXX-XXXX" autocomplete="off" />
+            <button id="btnSubmitPasscode" type="button" class="bg-zinc-800 hover:bg-zinc-950 text-white text-xs font-medium px-4 py-2 rounded-[3px] shrink-0 transition">
+              認証する
+            </button>
+          </div>
+          <p class="text-[10.5px] text-zinc-500">※CreativeLA「全ツール共通PROパス（CLA-ALL-XXXX）」もこちらに入力できます。</p>
+          <p id="lblPasscodeError" class="hidden text-[11px] text-red-700">パスコードが一致しません。note記事内の記載をご確認ください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRM MODAL ==================== -->
+  <div id="confirmDialog" class="fixed inset-0 bg-black/45 z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#FAF9F6] border border-[#D6D3CD] rounded-[4px] max-w-sm w-full p-5 shadow-xl space-y-4">
+      <h3 id="confirmTitle" class="font-mincho font-semibold text-sm text-zinc-900">確認</h3>
+      <p id="confirmBody" class="text-xs text-zinc-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="btnConfirmCancel" type="button" class="px-3 py-1.5 text-xs text-zinc-700 bg-white border border-zinc-300 rounded-[3px] hover:border-zinc-600">キャンセル</button>
+        <button id="btnConfirmAccept" type="button" class="px-3.5 py-1.5 text-xs text-white bg-zinc-900 rounded-[3px] hover:bg-zinc-800">実行する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUIET TOAST NOTIFICATION ==================== -->
+  <div id="noriToast" class="fixed bottom-5 right-5 z-50 bg-zinc-900 text-[#FAF9F6] text-xs px-4 py-2.5 rounded-[3px] shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const notePurchaseLink = "https://note.com/masa_ai25/n/n8f8dbcd856e3";
+      const FALLBACK_PUBLIC_URL = "https://nori-studio.creativela.workers.dev/";
+      const PRO_STORAGE_KEY = "nori_pro_unlocked_v1";
+      const STATE_STORAGE_KEY = "nori_studio_state_v1";
+
+      // 個別PROコード（ランダム英数字） ＋ 全ツール共通PROパス対応
+      const VALID_PASSCODES = new Set([
+        "NORI-B5T8-H3K7",
+        "CLA-ALL-2026"
+      ]);
+
+      // 『箔 — HAKU』と完全同一の8種装丁カラーパレット
+      const THEMES = {
+        shirogane: {
+          id: 'shirogane', name: '白銀', roman: 'SHIROGANE', desc: '端正な白紙と深墨', pro: false,
+          bg: '#FAF9F6', surface: '#F1EFEA', ink: '#161618', subInk: '#525258', mutedInk: '#8A8882',
+          hairline: '#DEDAD2', strongLine: '#222225', accent: '#8E3528', accentSoft: '#F4EAE7',
+          okInk: '#245448', consultInk: '#8A5A1E', ngInk: '#9E2A2B', sealColor: '#B53324', badgeInk: '#FFFFFF', dark: false
+        },
+        sumi: {
+          id: 'sumi', name: '墨', roman: 'SUMI', desc: '現代的な黒紙と銀灰文字', pro: false,
+          bg: '#161618', surface: '#202024', ink: '#F3F1EC', subInk: '#B5B2AA', mutedInk: '#78756E',
+          hairline: '#2E2E34', strongLine: '#C4B69C', accent: '#C4B69C', accentSoft: '#272521',
+          okInk: '#7BC4B0', consultInk: '#E0B56B', ngInk: '#E07A7A', sealColor: '#C94436', badgeInk: '#161618', dark: true
+        },
+        kinari: {
+          id: 'kinari', name: '生成り', roman: 'KINARI', desc: '温かみのある越前和紙調', pro: true,
+          bg: '#F3EFE4', surface: '#EAE3D3', ink: '#25201B', subInk: '#5C5349', mutedInk: '#8C8275',
+          hairline: '#DAD1C0', strongLine: '#473E34', accent: '#9A4632', accentSoft: '#EDE0D9',
+          okInk: '#2B5B4E', consultInk: '#8A581B', ngInk: '#9E2D24', sealColor: '#B8392A', badgeInk: '#FAF7F0', dark: false
+        },
+        haizakura: {
+          id: 'haizakura', name: '灰桜', roman: 'HAIZAKURA', desc: 'くすみ灰桜と紫黒インク', pro: true,
+          bg: '#F3ECEE', surface: '#E9E0E3', ink: '#292124', subInk: '#5E5055', mutedInk: '#8E7E84',
+          hairline: '#DDD1D5', strongLine: '#544148', accent: '#87525E', accentSoft: '#ECE0E3',
+          okInk: '#2F5C53', consultInk: '#875A27', ngInk: '#9B2F3B', sealColor: '#A83846', badgeInk: '#FFFFFF', dark: false
+        },
+        seiji: {
+          id: 'seiji', name: '青磁', roman: 'SEIJI', desc: '静謐な青磁鼠と深緑墨', pro: true,
+          bg: '#EDF1EF', surface: '#E1E8E5', ink: '#192321', subInk: '#4A5A56', mutedInk: '#7A8A86',
+          hairline: '#CFDAD6', strongLine: '#2D423E', accent: '#3B645B', accentSoft: '#DCEAE6',
+          okInk: '#23594D', consultInk: '#855A22', ngInk: '#993030', sealColor: '#B23A2C', badgeInk: '#FFFFFF', dark: false
+        },
+        ainezu: {
+          id: 'ainezu', name: '藍鼠', roman: 'AINEZU', desc: '深い藍鼠と銀白罫線', pro: true,
+          bg: '#18222D', surface: '#212E3C', ink: '#EEF2F6', subInk: '#AEBCCB', mutedInk: '#738396',
+          hairline: '#2E3F52', strongLine: '#B8C7D6', accent: '#C9A978', accentSoft: '#262F38',
+          okInk: '#7FD1BE', consultInk: '#E3BA74', ngInk: '#E88484', sealColor: '#CC4739', badgeInk: '#18222D', dark: true
+        },
+        kohaku: {
+          id: 'kohaku', name: '琥珀', roman: 'KOHAKU', desc: '古書セピアと琥珀金茶', pro: true,
+          bg: '#EFE7D8', surface: '#E5DAC7', ink: '#261D14', subInk: '#5C4B3B', mutedInk: '#8C7A67',
+          hairline: '#D4C6B0', strongLine: '#523D28', accent: '#8F5B28', accentSoft: '#E7D6C0',
+          okInk: '#2D5948', consultInk: '#8A5618', ngInk: '#9E2C25', sealColor: '#B53826', badgeInk: '#FFFDF8', dark: false
+        },
+        shikkoku: {
+          id: 'shikkoku', name: '漆黒金', roman: 'SHIKKOKU', desc: '漆黒紙と本金箔ヘアライン', pro: true,
+          bg: '#0E0E10', surface: '#17171A', ink: '#F5F2EA', subInk: '#BEB7A6', mutedInk: '#7E786A',
+          hairline: '#2D2A22', strongLine: '#C7A45E', accent: '#D1AE68', accentSoft: '#221E16',
+          okInk: '#82CBB6', consultInk: '#E5BE73', ngInk: '#E57E7E', sealColor: '#C93F30', badgeInk: '#0E0E10', dark: true
+        }
+      };
+
+      const ASPECT_RATIOS = {
+        x_16_9: { id: 'x_16_9', shortLabel: '16:9 X固定', name: 'X固定・横長 16:9', width: 1920, height: 1080, pro: false },
+        coconala_1_1: { id: 'coconala_1_1', shortLabel: '1:1 正方形', name: 'ココナラ出品・正方形 1:1', width: 1400, height: 1400, pro: false },
+        mobile_9_16: { id: 'mobile_9_16', shortLabel: '9:16 縦長', name: 'スマホ縦長・Lit.link 9:16', width: 1080, height: 1920, pro: true },
+        note_header: { id: 'note_header', shortLabel: 'note見出し', name: 'note見出し 1.91:1', width: 1280, height: 670, pro: true }
+      };
+
+      const INDUSTRY_TEMPLATES = {
+        illust: {
+          docHeading: 'TERMS & COMMISSION GUIDELINES',
+          brandTitle: 'ご依頼ガイドライン｜ATELIER HAKU',
+          brandSubtitle: 'Illustration & Live2D — ご利用範囲・お取引規約のご案内',
+          badgeLabel: 'ご依頼前必読 ／ 2026.12 改定',
+          contactId: 'X: @haku_illust  |  窓口: DM・ココナラ',
+          sealText: '白石之印',
+          agreementNote: 'お見積り確定およびご購入をもって、本ガイドラインのすべての事項に同意いただいたものとみなします。',
+          permissions: [
+            { status: 'ok', label: '個人観賞・SNSアイコンやヘッダー利用', note: 'クレジット表記は任意（記載歓迎）' },
+            { status: 'ok', label: 'トリミング・文字載せ等の軽微な加工', note: '原画のイメージを損なわない範囲にて可' },
+            { status: 'consult', label: '収益化配信・YouTube・VTuber活動利用', note: '事前に用途をご申告ください（商用加算あり）' },
+            { status: 'consult', label: 'グッズ制作・返礼品・有償頒布物への使用', note: 'ロット数や頒布形態により別途お見積り' },
+            { status: 'ng', label: '生成AIへの学習入力・NFT化・素材再配布', note: 'いかなる場合も一切禁止しております' },
+            { status: 'ng', label: '自作発言・色味改変・公序良俗に反する利用', note: '政治・宗教・誹謗中傷目的での使用不可' }
+          ],
+          clauses: [
+            { title: 'お支払い・着手時期', body: '原則として全額先払い（銀行振込・仲介サイト決済）をお願いしております。ご入金確認後、正式に制作スケジュールを確保し着手いたします。' },
+            { title: '修正・リテイク規定', body: 'カラーラフご提出時に2回まで無料で調整を承ります。清書工程へ進行後の大幅な構図・衣装変更は追加料金が発生する場合がございます。' },
+            { title: '著作権・実績公開について', body: '著作権および著作者人格権は制作者に帰属します。完成品はSNSやポートフォリオに実績掲載する場合がございます（非公開・解禁日指定は事前相談可）。' },
+            { title: 'キャンセル・連絡途絶', body: '着手後の自己都合キャンセルはラフ提出前50%、ラフ提出後100%のキャンセル料を頂戴いたします。7日以上ご連絡がない場合は進行を終了いたします。' }
+          ],
+          requestItems: '① ご希望のメニュー・使用用途（収益化・商用の有無）\n② ご希望の納期・ご予算の目安\n③ キャラクター詳細・参考資料URL・構図イメージ\n④ 実績公開の可否（情報解禁日の指定など）'
+        },
+        design: {
+          docHeading: 'DESIGN SERVICE TERMS & POLICY',
+          brandTitle: '制作規約・お取引条件｜KOTOBA STUDIO',
+          brandSubtitle: 'Graphic, Web & Movie Production — 制作進行とご契約ルール',
+          badgeLabel: 'お取引規約 ／ インボイス対応',
+          contactId: 'coconala / Web: kotoba-design.jp',
+          sealText: '言葉設計',
+          agreementNote: '正式なご発注連絡または決済完了をもって、本規約にご同意いただいたものとして制作を開始いたします。',
+          permissions: [
+            { status: 'ok', label: 'ご申告いただいた媒体・商用目的での使用', note: 'LP・SNS広告・動画・印刷物への展開OK' },
+            { status: 'ok', label: '納品画像・動画のサイズ縮小やトリミング', note: '媒体仕様に合わせた軽微な調整は自由です' },
+            { status: 'consult', label: '編集可能な元データ（PSD/AI/プロジェクト）譲渡', note: '別途オプション料金にてお渡し可能です' },
+            { status: 'consult', label: '当初ご申告外の別事業・他社媒体への二次流用', note: '事前にご連絡いただければ柔軟に対応します' },
+            { status: 'ng', label: '制作物のテンプレート再販・第三者への再配布', note: 'デザインデータ自体の転売・配布は禁止です' },
+            { status: 'ng', label: '未採用ラフ案・提案カンプの無断使用・流用', note: '採用決定案のみご利用権利が発生いたします' }
+          ],
+          clauses: [
+            { title: 'ヒアリングと納期カウント', body: '制作に必要な原稿テキスト・素材一式をご共有いただいた日から標準納期を起算いたします。素材のご提出遅れに伴い納期も順延となります。' },
+            { title: '修正対応の範囲', body: '初稿ご提出後、テキスト微調整や配色調整など2回まで無料対応いたします。原稿の全面差し替えや構成自体の作り直しは別途お見積りとなります。' },
+            { title: '検収・納品後の免責', body: '最終データ納品後7日以内に検収をお願いいたします。印刷入稿や公開後の誤字脱字・第三者素材に起因する損害については責任を負いかねます。' },
+            { title: 'キャンセル・途中解約', body: '構成案・初稿制作着手後のキャンセルは進行度合いに応じ50%〜100%の制作費を申し受けます。' }
+          ],
+          requestItems: '① 制作物の種類・掲載予定媒体・サイズ\n② 原稿テキスト・写真素材の有無\n③ ご希望の初稿確認日・最終納品日\n④ 参考にしたいデザインイメージやターゲット層'
+        },
+        writing: {
+          docHeading: 'WRITING & CONSULTATION GUIDELINES',
+          brandTitle: 'ご依頼・ご相談規約｜文月 工房',
+          brandSubtitle: 'Scenario, Copywriting & Session — 執筆・相談サービスご利用規約',
+          badgeLabel: 'ご利用案内 ／ 秘密厳守',
+          contactId: 'X: @fumizuki_text  |  note / Mail受付',
+          sealText: '文月印',
+          agreementNote: 'お申し込み確定時点で本ガイドラインにご同意いただいたものとし、秘密保持を徹底の上で業務を遂行いたします。',
+          permissions: [
+            { status: 'ok', label: '納品原稿の音声化・動画化・Web記事公開', note: 'ご依頼時に合意した用途内で自由にご活用可' },
+            { status: 'ok', label: '言い回しや語尾・尺に合わせた軽微な改変', note: '収録や演出都合での微調整は問題ございません' },
+            { status: 'consult', label: 'クレジット非表記（ゴーストライト案件）', note: '事前にお申し出いただければ対応可能です' },
+            { status: 'consult', label: '書籍化・有料パッケージ販売への二次収録', note: '商用二次展開時は事前にご相談ください' },
+            { status: 'ng', label: '生成AIへの全文学習投入・無断での第三者転売', note: '原稿データの再販・AI学習利用は禁止です' },
+            { status: 'ng', label: '公序良俗違反・医療法律判断・誹謗中傷案件', note: '内容によりお引き受けできない場合がございます' }
+          ],
+          clauses: [
+            { title: 'プロット確認と執筆進行', body: '本執筆に入る前に構成案（プロット）をご確認いただきます。プロット承認後のストーリー根幹変更は追加費用・納期延長の対象となります。' },
+            { title: '修正回数と検収期間', body: '初稿提出後、誤字修正および表現の微調整を2回まで無料で承ります。納品後5日以内にご確認をお願いいたします。' },
+            { title: '秘密保持と実績公開', body: 'お預かりした企画資料や個人情報は厳重に管理し外部へ漏洩いたしません。公開済み作品のみ実績としてご紹介させていただく場合がございます。' },
+            { title: 'お支払い・キャンセル規定', body: 'ご入金確認後の着手となります。プロット提出後のキャンセルは50%、本執筆開始後は100%の料金が発生いたします。' }
+          ],
+          requestItems: '① ご依頼ジャンル・想定文字数（または尺）\n② ご利用用途・クレジット表記の可否\n③ ご希望納期・ご予算感\n④ 世界観・キャラクター設定・あらすじメモ'
+        },
+        craft: {
+          docHeading: 'ORDER & HANDCRAFTED POLICY',
+          brandTitle: 'オーダー制作・お買い物規約｜工房 紡ぎ',
+          brandSubtitle: 'Handmade Craft & Custom Order — ご注文前にご確認いただきたいこと',
+          badgeLabel: 'ご注文前必読 ／ 手仕事品',
+          contactId: 'minne / Creema / IG: @tsumugi_craft',
+          sealText: '紡ぎ印',
+          agreementNote: 'ご注文確定をもって本ポリシーにご了承いただいたものといたします。一点ずつ心を込めてお仕立ていたします。',
+          permissions: [
+            { status: 'ok', label: 'SNSでの購入品紹介・着用写真の投稿', note: 'タグ付けやご感想のシェアも大歓迎です' },
+            { status: 'ok', label: 'ギフト配送・名入れ刻印のセミオーダー', note: 'ご注文時に刻印文字をご指定ください' },
+            { status: 'consult', label: '店舗什器・ノベルティ等の複数個まとめ注文', note: '納期確保のため1ヶ月前までにご相談ください' },
+            { status: 'consult', label: 'ご使用後の金具修理・メンテナンス相談', note: '状態を確認の上、実費＋送料にて承ります' },
+            { status: 'ng', label: '高額転売・デザインの模倣および商用複製', note: '転売目的でのご購入は固くお断りいたします' },
+            { status: 'ng', label: 'お客様都合によるオーダー品の返品・交換', note: '名入れ・受注制作のため変更不可となります' }
+          ],
+          clauses: [
+            { title: '手仕事・天然素材の個体差', body: '天然皮革や真鍮などの自然素材を使用し手作業で制作しているため、木目・革のシボ・わずかな色ムラがございます。一点物の風合いとしてお愉しみください。' },
+            { title: '制作期間と発送方法', body: 'ご入金確認後、通常14〜20日ほどお仕立て期間を頂戴いたします。完成次第、追跡番号付きの配送方法にてお届けいたします。' },
+            { title: '初期不良・破損時の対応', body: '検品には万全を期しておりますが、万一配送中の破損や誤配送がございました場合は、商品到着後5日以内にメッセージにてご連絡ください。' },
+            { title: 'ご注文後の変更・キャンセル', body: '素材裁断・制作開始後の仕様変更およびキャンセルはお受けできかねます。サイズやカラーをご確認の上ご注文ください。' }
+          ],
+          requestItems: '① ご希望の作品名・カラー・サイズ仕様\n② 名入れ刻印の有無（ご希望の英数字）\n③ ギフト包装のご希望有無\n④ お届け希望時期（お急ぎの場合は事前確認）'
+        }
+      };
+
+      let state = {
+        themeId: 'shirogane',
+        ratioId: 'x_16_9',
+        fontMood: 'mincho',
+        borderStyle: 'double',
+        paperGrain: 35,
+        hideWatermark: false,
+        showSeal: true,
+        sealText: INDUSTRY_TEMPLATES.illust.sealText,
+        zoomMode: 'fit',
+
+        docHeading: INDUSTRY_TEMPLATES.illust.docHeading,
+        brandTitle: INDUSTRY_TEMPLATES.illust.brandTitle,
+        brandSubtitle: INDUSTRY_TEMPLATES.illust.brandSubtitle,
+        badgeLabel: INDUSTRY_TEMPLATES.illust.badgeLabel,
+        contactId: INDUSTRY_TEMPLATES.illust.contactId,
+        agreementNote: INDUSTRY_TEMPLATES.illust.agreementNote,
+
+        permissions: JSON.parse(JSON.stringify(INDUSTRY_TEMPLATES.illust.permissions)),
+        clauses: JSON.parse(JSON.stringify(INDUSTRY_TEMPLATES.illust.clauses)),
+        showTemplateBox: true,
+        requestItems: INDUSTRY_TEMPLATES.illust.requestItems
+      };
+
+      let isPro = false;
+      let isTestingViewer = false;
+      let backupBeforeViewer = null;
+      const grainCache = {};
+
+      /* =========================================================================
+         UTILITIES, STORAGE & PRO LICENSE
+         ========================================================================= */
+
+      function showToast(message) {
+        const toast = document.getElementById('noriToast');
+        toast.textContent = message;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        clearTimeout(showToast._tid);
+        showToast._tid = setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2800);
+      }
+
+      function showConfirm(title, body, onAccept) {
+        const dlg = document.getElementById('confirmDialog');
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmBody').textContent = body;
+        dlg.classList.remove('hidden');
+        dlg.classList.add('flex');
+
+        const btnOk = document.getElementById('btnConfirmAccept');
+        const btnCancel = document.getElementById('btnConfirmCancel');
+        const close = () => {
+          dlg.classList.add('hidden');
+          dlg.classList.remove('flex');
+          btnOk.onclick = null;
+          btnCancel.onclick = null;
+        };
+        btnOk.onclick = () => { close(); onAccept(); };
+        btnCancel.onclick = close;
+      }
+
+      function escapeHtml(val) {
+        return String(val || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) {}
+      }
+
+      function getPublicBaseUrl() {
+        const href = window.location.href || '';
+        return /^https?:\/\//i.test(href) ? href.split('#')[0] : FALLBACK_PUBLIC_URL;
+      }
+
+      function loadProStatus() {
+        try {
+          return localStorage.getItem(PRO_STORAGE_KEY) === 'true';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function unlockProLicense() {
+        isPro = true;
+        try {
+          localStorage.setItem(PRO_STORAGE_KEY, 'true');
+        } catch (e) {}
+        refreshProIndicators();
+        renderRatioSwitchers();
+        renderThemeGrid();
+        renderClauseEditor();
+        scheduleRender();
+      }
+
+      function refreshProIndicators() {
+        const dot = document.getElementById('proBadgeDot');
+        const txt = document.getElementById('proBadgeText');
+        const btn = document.getElementById('btnOpenProModal');
+        const unlockedBanner = document.getElementById('proUnlockedBanner');
+        const formArea = document.getElementById('proUnlockFormArea');
+        const topBatchTag = document.getElementById('topBatchProTag');
+        const purchaseAnchor = document.getElementById('btnPurchaseNoteModal');
+        if (purchaseAnchor) purchaseAnchor.href = notePurchaseLink;
+
+        if (isPro) {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-700 shrink-0';
+          txt.textContent = 'PRO認証済';
+          btn.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-emerald-700/40 bg-emerald-50/70 text-emerald-950 whitespace-nowrap transition';
+          unlockedBanner.classList.remove('hidden');
+          formArea.classList.add('hidden');
+          if (topBatchTag) topBatchTag.classList.add('hidden');
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-700 shrink-0';
+          txt.textContent = 'PRO解除';
+          btn.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-zinc-300 bg-white text-zinc-800 hover:border-zinc-800 whitespace-nowrap transition';
+          unlockedBanner.classList.add('hidden');
+          formArea.classList.remove('hidden');
+          if (topBatchTag) topBatchTag.classList.remove('hidden');
+        }
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function restoreState() {
+        try {
+          const saved = localStorage.getItem(STATE_STORAGE_KEY);
+          if (!saved) return;
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object' && Array.isArray(parsed.clauses)) {
+            state = Object.assign({}, state, parsed);
+          }
+        } catch (e) {}
+      }
+
+      function isUsingLockedProOption() {
+        if (isPro) return false;
+        const t = THEMES[state.themeId];
+        const r = ASPECT_RATIOS[state.ratioId];
+        return (t && t.pro) || (r && r.pro) || (state.clauses && state.clauses.length > 4);
+      }
+
+      /* =========================================================================
+         INSTANT CLAUSE WIZARD ("選ぶだけで丁寧な規約文を自動生成")
+         ========================================================================= */
+
+      function applyWizardConditions() {
+        const pay = document.getElementById('wizPayment').value;
+        const rev = document.getElementById('wizRevision').value;
+        const com = document.getElementById('wizCommercial').value;
+        const ai = document.getElementById('wizAiPolicy').value;
+
+        const payMap = {
+          prepaid: '原則として全額先払いをお願いしております。ご入金確認後、正式に制作枠を確保し着手いたします。',
+          split: '着手時に総額の50%、最終確認完了後に残りの50%をお支払いいただいております。最終ご入金確認後に本データを納品いたします。',
+          platform: 'お支払いはご利用の仲介プラットフォーム（ココナラ・SKIMA等）の決済システムおよび規約に準拠いたします。'
+        };
+
+        const revMap = {
+          '2': 'ラフ（初稿）ご提出時に2回まで無料で調整を承ります。確定後の大幅な仕様・構図変更は追加料金を頂戴する場合がございます。',
+          '1': '初稿ご確認時に1回まで無料で微調整を承ります。2回目以降の修正や当初ご指定外の変更は別途お見積りとなります。',
+          '3': '制作工程を通じて合計3回まで無料修正に対応いたします。4回目以降または作り直しを伴う変更は追加費用が発生いたします。'
+        };
+
+        state.clauses[0] = { title: 'お支払い・着手時期', body: payMap[pay] };
+        state.clauses[1] = { title: '修正・リテイク規定', body: revMap[rev] };
+
+        // Update Commercial & AI permissions automatically
+        const comPerm = com === 'included'
+          ? { status: 'ok', label: '商用利用・収益化活動でのご使用', note: '基本料金の範囲内で追加費用なくご利用いただけます' }
+          : com === 'extra'
+          ? { status: 'consult', label: '商用利用・収益化配信・グッズ化', note: '事前に用途をご相談ください（目安：制作費の+50%〜）' }
+          : { status: 'ng', label: '商用利用・営利目的・収益化での使用', note: '個人での非営利観賞・SNS利用のみ承っております' };
+
+        const aiPerm = ai === 'strict'
+          ? { status: 'ng', label: '生成AIへの学習入力・NFT化・二次配布', note: 'AI編集・トレース・無断再配布は一切禁止いたします' }
+          : { status: 'ng', label: '自作発言・無断転載・第三者への再配布', note: '著作者人格権を侵害する行為は固くお断りいたします' };
+
+        if (state.permissions.length >= 2) {
+          const comIdx = state.permissions.findIndex(p => /商用|収益/.test(p.label));
+          if (comIdx >= 0) state.permissions[comIdx] = comPerm;
+          else state.permissions.splice(2, 0, comPerm);
+
+          const aiIdx = state.permissions.findIndex(p => /AI|再配布|転載/.test(p.label));
+          if (aiIdx >= 0) state.permissions[aiIdx] = aiPerm;
+          else state.permissions.push(aiPerm);
+        }
+
+        syncFormControls();
+        mutateAndRender();
+        showToast('選択した条件から丁寧な規約文・許諾表を生成しました');
+      }
+
+      /* =========================================================================
+         URL ENCODING FOR CLIENT WEB AGREEMENT PAGE (#g=...)
+         ========================================================================= */
+
+      function bytesToBase64Url(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function base64UrlToBytes(str) {
+        let b64 = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      function packAgreementPayload() {
+        return JSON.stringify({
+          v: 1,
+          th: (THEMES[state.themeId] && !THEMES[state.themeId].pro) || isPro ? state.themeId : 'shirogane',
+          fm: state.fontMood,
+          hc: isPro && state.hideWatermark ? 1 : 0,
+          sl: state.showSeal ? state.sealText : '',
+          dh: state.docHeading,
+          bt: state.brandTitle,
+          bs: state.brandSubtitle,
+          bl: state.badgeLabel,
+          ci: state.contactId,
+          an: state.agreementNote,
+          pm: (state.permissions || []).slice(0, 8),
+          cl: (state.clauses || []).slice(0, isPro ? 6 : 4),
+          ri: state.requestItems
+        });
+      }
+
+      async function buildAgreementUrl() {
+        const base = getPublicBaseUrl();
+        const rawBytes = new TextEncoder().encode(packAgreementPayload());
+        const plain = 'j.' + bytesToBase64Url(rawBytes);
+
+        if (typeof CompressionStream === 'function') {
+          try {
+            const cs = new CompressionStream('deflate-raw');
+            const [, buf] = await Promise.all([
+              (async () => {
+                const w = cs.writable.getWriter();
+                await w.write(rawBytes);
+                await w.close();
+              })(),
+              new Response(cs.readable).arrayBuffer()
+            ]);
+            const comp = 'z.' + bytesToBase64Url(new Uint8Array(buf));
+            if (comp.length < plain.length) return `${base}#g=${comp}`;
+          } catch (e) {}
+        }
+        return `${base}#g=${plain}`;
+      }
+
+      async function decodeAgreementHash(hashStr) {
+        if (!hashStr || !hashStr.startsWith('#g=')) return null;
+        const code = decodeURIComponent(hashStr.slice(3));
+        if (code.startsWith('z.') && typeof DecompressionStream === 'function') {
+          const bytes = base64UrlToBytes(code.slice(2));
+          const ds = new DecompressionStream('deflate-raw');
+          const [, buf] = await Promise.all([
+            (async () => {
+              const w = ds.writable.getWriter();
+              await w.write(bytes);
+              await w.close();
+            })(),
+            new Response(ds.readable).arrayBuffer()
+          ]);
+          return JSON.parse(new TextDecoder().decode(buf));
+        }
+        if (code.startsWith('j.')) {
+          return JSON.parse(new TextDecoder().decode(base64UrlToBytes(code.slice(2))));
+        }
+        return null;
+      }
+
+      function buildPlainDmText(includeAgreedHeader = false) {
+        const lines = [];
+        if (includeAgreedHeader) {
+          lines.push(`【${state.brandTitle || 'ご依頼ガイドライン'} 確認・同意済み】`);
+          lines.push('ガイドラインの内容を確認し、すべての条件に同意の上で依頼を申し込みます。');
+          lines.push('');
+          lines.push('▼ ご依頼ヒアリング記載欄');
+          const reqLines = String(state.requestItems || '').split(/\r?\n/).filter(Boolean);
+          reqLines.forEach(r => {
+            lines.push(r);
+            lines.push('→ ');
+          });
+          return lines.join('\n');
+        }
+
+        lines.push(`■ ${state.brandTitle || 'ご依頼ガイドライン'}`);
+        if (state.badgeLabel) lines.push(`（${state.badgeLabel}）`);
+        lines.push('');
+        lines.push('【利用範囲・禁止事項】');
+        const markMap = { ok: '◯', consult: '△', ng: '✕' };
+        (state.permissions || []).forEach(p => {
+          lines.push(`${markMap[p.status] || '・'} ${p.label}${p.note ? `（${p.note}）` : ''}`);
+        });
+        lines.push('');
+        lines.push('【お取引条件・規約】');
+        (state.clauses || []).slice(0, isPro ? 6 : 4).forEach((c, i) => {
+          lines.push(`0${i + 1}. ${c.title}：${c.body}`);
+        });
+        if (state.requestItems && state.requestItems.trim()) {
+          lines.push('');
+          lines.push('【ご依頼時にお伝えいただきたい項目】');
+          lines.push(state.requestItems.trim());
+        }
+        if (state.agreementNote) {
+          lines.push('');
+          lines.push(`※ ${state.agreementNote}`);
+        }
+        return lines.join('\n');
+      }
+
+      function renderClientViewerCard(data) {
+        const th = THEMES[data.th] || THEMES.shirogane;
+        const root = document.getElementById('clientViewerRoot');
+        const card = document.getElementById('viewerCard');
+
+        root.style.backgroundColor = th.dark ? '#111215' : '#EFECE6';
+        card.style.backgroundColor = th.bg;
+        card.style.color = th.ink;
+        card.style.borderColor = th.strongLine;
+
+        const titleClass = data.fm === 'gothic' ? '' : 'font-mincho';
+        const statusBadge = (st) => {
+          if (st === 'ok') return `<span class="px-2 py-0.5 text-xs font-bold rounded-[2px]" style="background:${th.surface}; color:${th.okInk}; border:1px solid ${th.okInk};">◯ 許諾</span>`;
+          if (st === 'consult') return `<span class="px-2 py-0.5 text-xs font-bold rounded-[2px]" style="background:${th.surface}; color:${th.consultInk}; border:1px solid ${th.consultInk};">△ 要相談</span>`;
+          return `<span class="px-2 py-0.5 text-xs font-bold rounded-[2px]" style="background:${th.surface}; color:${th.ngInk}; border:1px solid ${th.ngInk};">✕ 禁止</span>`;
+        };
+
+        const reqLines = String(data.ri || '').split(/\r?\n/).filter(Boolean);
+
+        card.innerHTML = `
+          <header class="pb-5 border-b flex items-start justify-between gap-4" style="border-color:${th.strongLine};">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-mono-num tracking-[0.16em] uppercase" style="color:${th.accent};">${escapeHtml(data.dh)}</div>
+              <h1 class="${titleClass} text-xl sm:text-2xl font-bold tracking-wide leading-snug">${escapeHtml(data.bt)}</h1>
+              ${data.bs ? `<p class="text-xs leading-relaxed" style="color:${th.subInk};">${escapeHtml(data.bs)}</p>` : ''}
+              ${data.bl ? `<span class="inline-block mt-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-[2px]" style="background:${th.accent}; color:${th.badgeInk};">${escapeHtml(data.bl)}</span>` : ''}
+            </div>
+            ${data.sl ? `
+              <div class="w-12 h-12 shrink-0 border-2 flex items-center justify-center font-mincho font-bold text-xs leading-tight text-center p-1 select-none" style="border-color:${th.sealColor}; color:${th.sealColor};">
+                ${escapeHtml(data.sl)}
+              </div>
+            ` : ''}
+          </header>
+
+          <section class="space-y-3">
+            <h2 class="text-xs font-mono-num tracking-widest uppercase font-semibold" style="color:${th.mutedInk};">PERMISSIONS / 利用範囲・禁止事項</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${(data.pm || []).map(p => `
+                <div class="p-3 rounded-[3px] border space-y-1" style="background:${th.surface}; border-color:${th.hairline};">
+                  <div class="flex items-center justify-between gap-2">
+                    ${statusBadge(p.status)}
+                  </div>
+                  <div class="text-xs font-semibold pt-0.5">${escapeHtml(p.label)}</div>
+                  ${p.note ? `<div class="text-[11px]" style="color:${th.subInk};">${escapeHtml(p.note)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-xs font-mono-num tracking-widest uppercase font-semibold" style="color:${th.mutedInk};">TERMS &amp; CONDITIONS / お取引条件・重要規約</h2>
+            <div class="space-y-3">
+              ${(data.cl || []).map((c, idx) => `
+                <div class="p-3.5 rounded-[3px] border space-y-1" style="border-color:${th.hairline};">
+                  <div class="${titleClass} text-sm font-semibold flex items-center gap-2">
+                    <span class="font-mono-num text-xs" style="color:${th.accent};">0${idx + 1}.</span>
+                    <span>${escapeHtml(c.title)}</span>
+                  </div>
+                  <p class="text-xs leading-relaxed" style="color:${th.subInk};">${escapeHtml(c.body)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="p-4 sm:p-5 rounded-[3px] border-2 space-y-4" style="background:${th.surface}; border-color:${th.accent};">
+            <div class="space-y-1">
+              <div class="text-xs font-bold" style="color:${th.accent};">ご依頼前の同意確認 ＆ ヒアリングテンプレート</div>
+              <p class="text-[11.5px] leading-relaxed" style="color:${th.subInk};">${escapeHtml(data.an)}</p>
+            </div>
+
+            <label class="flex items-start gap-2.5 cursor-pointer select-none p-2.5 rounded-[3px]" style="background:${th.bg}; border:1px solid ${th.hairline};">
+              <input type="checkbox" id="chkClientAgree" class="mt-0.5 w-4 h-4 accent-zinc-900 shrink-0" />
+              <span class="text-xs font-semibold leading-snug">上記のガイドライン・利用規約をすべて確認し、内容に同意します</span>
+            </label>
+
+            <button id="btnClientCopyDm" type="button" disabled class="w-full py-3 px-4 rounded-[3px] text-xs sm:text-sm font-bold transition disabled:opacity-40 cursor-pointer" style="background:${th.accent}; color:${th.badgeInk};">
+              同意済みの依頼用テンプレートをコピーする
+            </button>
+
+            ${data.ci ? `<div class="text-[11px] font-mono-num text-center pt-1" style="color:${th.subInk};">ご依頼窓口：${escapeHtml(data.ci)}</div>` : ''}
+          </section>
+
+          ${!data.hc ? `
+            <footer class="pt-3 text-center text-[10.5px] font-mono-num" style="color:${th.mutedInk};">
+              <a href="${escapeHtml(getPublicBaseUrl())}" class="hover:underline">DESIGNED WITH 規 — NORI（無料で規約シートを作る ↗）</a>
+            </footer>
+          ` : ''}
+        `;
+
+        const chk = document.getElementById('chkClientAgree');
+        const btn = document.getElementById('btnClientCopyDm');
+        chk.addEventListener('change', () => {
+          btn.disabled = !chk.checked;
+        });
+        btn.addEventListener('click', () => {
+          const lines = [
+            `【${data.bt || 'ご依頼ガイドライン'} 確認・同意済み】`,
+            'ガイドラインをすべて確認し、内容に同意の上でご依頼を申し込みます。',
+            '',
+            '▼ ご依頼ヒアリング事項'
+          ];
+          reqLines.forEach(r => {
+            lines.push(r);
+            lines.push('→ ');
+          });
+          copyToClipboard(lines.join('\n'));
+          btn.textContent = '✓ コピー完了！このままDMやメッセージに貼り付けてください';
+          showToast('同意済みの依頼テンプレートをコピーしました');
+        });
+      }
+
+      /* =========================================================================
+         DYNAMIC UI RENDERERS
+         ========================================================================= */
+
+      function renderRatioSwitchers() {
+        const topBar = document.getElementById('topRatioPills');
+        const mobBar = document.getElementById('mobileRatioPills');
+        topBar.innerHTML = '';
+        mobBar.innerHTML = '';
+
+        Object.values(ASPECT_RATIOS).forEach(r => {
+          const active = state.ratioId === r.id;
+          const locked = r.pro && !isPro;
+
+          const createPill = (compact) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1 text-[11.5px]'} rounded-[3px] font-medium inline-flex items-center gap-1 transition whitespace-nowrap ${
+              active ? 'bg-zinc-900 text-[#FAF9F6] shadow-sm' : 'text-zinc-600 hover:text-zinc-900 hover:bg-white/60'
+            }`;
+            btn.innerHTML = `
+              <span>${escapeHtml(r.shortLabel)}</span>
+              ${locked ? `<span class="text-[8.5px] font-mono px-1 rounded-[2px] ${active ? 'bg-amber-400 text-zinc-950' : 'bg-zinc-300/90 text-zinc-800'}">PRO</span>` : ''}
+            `;
+            btn.addEventListener('click', () => {
+              state.ratioId = r.id;
+              renderRatioSwitchers();
+              mutateAndRender();
+            });
+            return btn;
+          };
+
+          topBar.appendChild(createPill(false));
+          mobBar.appendChild(createPill(true));
+        });
+      }
+
+      function renderPermissionEditor() {
+        const box = document.getElementById('permListEditor');
+        box.innerHTML = '';
+
+        state.permissions.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'p-2.5 bg-white border border-[#DFDCD5] rounded-[3px] space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center gap-2">
+              <select data-field="status" class="nori-input text-xs font-semibold w-28 shrink-0 py-1">
+                <option value="ok" ${item.status === 'ok' ? 'selected' : ''}>◯ 許諾 (OK)</option>
+                <option value="consult" ${item.status === 'consult' ? 'selected' : ''}>△ 要相談</option>
+                <option value="ng" ${item.status === 'ng' ? 'selected' : ''}>✕ 禁止 (NG)</option>
+              </select>
+              <input type="text" data-field="label" value="${escapeHtml(item.label)}" placeholder="項目（例：SNSアイコン利用）" class="nori-input text-xs font-medium flex-1 min-w-0" />
+              <button type="button" data-del="1" class="text-zinc-400 hover:text-red-700 text-xs px-1.5 shrink-0">×</button>
+            </div>
+            <div>
+              <input type="text" data-field="note" value="${escapeHtml(item.note || '')}" placeholder="補足条件（例：クレジット任意 / 事前相談・+50%）" class="nori-input text-[11.5px] text-zinc-600" />
+            </div>
+          `;
+
+          card.querySelector('select').addEventListener('change', (e) => {
+            state.permissions[idx].status = e.target.value;
+            mutateAndRender();
+          });
+          card.querySelectorAll('input').forEach(inp => {
+            inp.addEventListener('input', () => {
+              state.permissions[idx][inp.dataset.field] = inp.value;
+              mutateAndRender();
+            });
+          });
+          card.querySelector('[data-del]').addEventListener('click', () => {
+            if (state.permissions.length <= 2) {
+              showToast('許諾項目は最低2件必要です');
+              return;
+            }
+            state.permissions.splice(idx, 1);
+            renderPermissionEditor();
+            mutateAndRender();
+          });
+
+          box.appendChild(card);
+        });
+      }
+
+      function renderClauseEditor() {
+        const box = document.getElementById('clauseListEditor');
+        box.innerHTML = '';
+
+        state.clauses.forEach((cl, idx) => {
+          const isProSlot = idx >= 4 && !isPro;
+          const card = document.createElement('div');
+          card.className = 'p-3 bg-white border border-[#DFDCD5] rounded-[3px] space-y-2';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono-num text-[10.5px] text-zinc-500 flex items-center gap-1.5">
+                <span>第 0${idx + 1} 条</span>
+                ${isProSlot ? '<span class="text-[9px] px-1 bg-amber-900 text-white rounded-[2px]">PRO出力枠</span>' : ''}
+              </span>
+              <div class="flex items-center gap-2">
+                <button type="button" data-move="-1" class="text-zinc-400 hover:text-zinc-900 text-xs px-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" data-move="1" class="text-zinc-400 hover:text-zinc-900 text-xs px-1" ${idx === state.clauses.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" data-del="1" class="text-zinc-400 hover:text-red-700 text-[11px] px-1">削除</button>
+              </div>
+            </div>
+            <input type="text" data-field="title" value="${escapeHtml(cl.title)}" placeholder="条項見出し（例：修正・リテイク規定）" class="nori-input text-xs font-semibold" />
+            <textarea rows="2" data-field="body" placeholder="規約の本文" class="nori-input text-[11.5px] leading-relaxed text-zinc-700">${escapeHtml(cl.body)}</textarea>
+          `;
+
+          card.querySelectorAll('input, textarea').forEach(el => {
+            el.addEventListener('input', () => {
+              state.clauses[idx][el.dataset.field] = el.value;
+              mutateAndRender();
+            });
+          });
+
+          card.querySelectorAll('button[data-move]').forEach(b => {
+            b.addEventListener('click', () => {
+              const target = idx + Number(b.dataset.move);
+              if (target < 0 || target >= state.clauses.length) return;
+              const tmp = state.clauses[target];
+              state.clauses[target] = state.clauses[idx];
+              state.clauses[idx] = tmp;
+              renderClauseEditor();
+              mutateAndRender();
+            });
+          });
+
+          card.querySelector('[data-del]').addEventListener('click', () => {
+            if (state.clauses.length <= 1) {
+              showToast('最低1つの規約条項が必要です');
+              return;
+            }
+            state.clauses.splice(idx, 1);
+            renderClauseEditor();
+            mutateAndRender();
+          });
+
+          box.appendChild(card);
+        });
+      }
+
+      function renderThemeGrid() {
+        const grid = document.getElementById('themeSelectorGrid');
+        grid.innerHTML = '';
+
+        Object.values(THEMES).forEach(t => {
+          const active = state.themeId === t.id;
+          const locked = t.pro && !isPro;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `p-2.5 border rounded-[3px] text-left flex items-start gap-2.5 transition ${
+            active ? 'border-zinc-900 ring-1 ring-zinc-900 bg-white' : 'border-[#DFDCD5] bg-white hover:border-zinc-500'
+          }`;
+          btn.innerHTML = `
+            <span class="w-6 h-6 rounded-[2px] shrink-0 border border-black/15 mt-0.5 flex items-center justify-center font-mincho text-[11px]" style="background:${t.bg}; color:${t.ink}; border-bottom:3px solid ${t.accent};">規</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-mincho font-semibold text-zinc-900">${escapeHtml(t.name)}</span>
+                ${locked ? '<span class="text-[8.5px] font-mono px-1 py-0.2 bg-zinc-100 border border-zinc-300 text-zinc-700 rounded-[2px]">PRO</span>' : ''}
+              </div>
+              <div class="text-[10px] text-zinc-500 truncate mt-0.5">${escapeHtml(t.desc)}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            state.themeId = t.id;
+            renderThemeGrid();
+            mutateAndRender();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function syncFormControls() {
+        document.getElementById('inpDocHeading').value = state.docHeading || '';
+        document.getElementById('inpBrandTitle').value = state.brandTitle || '';
+        document.getElementById('inpBrandSubtitle').value = state.brandSubtitle || '';
+        document.getElementById('inpBadgeLabel').value = state.badgeLabel || '';
+        document.getElementById('inpContactId').value = state.contactId || '';
+        document.getElementById('inpAgreementNote').value = state.agreementNote || '';
+        document.getElementById('chkShowTemplateBox').checked = !!state.showTemplateBox;
+        document.getElementById('inpRequestItems').value = state.requestItems || '';
+        document.getElementById('chkShowSeal').checked = !!state.showSeal;
+        document.getElementById('inpSealText').value = state.sealText || '';
+
+        document.getElementById('selBorderStyle').value = state.borderStyle || 'double';
+        document.getElementById('rngPaperGrain').value = state.paperGrain ?? 35;
+        document.getElementById('lblGrainVal').textContent = `${state.paperGrain ?? 35}%`;
+        document.getElementById('chkHideWatermark').checked = !!(isPro && state.hideWatermark);
+
+        document.querySelectorAll('.font-mood-btn').forEach(b => {
+          const active = b.dataset.font === state.fontMood;
+          b.className = `font-mood-btn py-2 px-3 text-xs border rounded-[3px] transition ${
+            b.dataset.font === 'mincho' ? 'font-mincho' : ''
+          } ${active ? 'border-zinc-900 bg-zinc-900 text-white font-medium' : 'border-[#DFDCD5] bg-white text-zinc-700 hover:border-zinc-500'}`;
+        });
+
+        renderRatioSwitchers();
+        renderPermissionEditor();
+        renderClauseEditor();
+        renderThemeGrid();
+      }
+
+      /* =========================================================================
+         HIGH-PRECISION HTML5 CANVAS 2D TYPESETTING ENGINE
+         ========================================================================= */
+
+      let rafPending = false;
+      function scheduleRender() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          updateLivePreviewCanvas();
+        });
+      }
+
+      function mutateAndRender() {
+        persistState();
+        scheduleRender();
+      }
+
+      function getPaperGrainTile(intensity) {
+        const bucket = Math.round(intensity / 5) * 5;
+        if (bucket <= 0) return null;
+        if (grainCache[bucket]) return grainCache[bucket];
+
+        const tile = document.createElement('canvas');
+        tile.width = 160;
+        tile.height = 160;
+        const g = tile.getContext('2d');
+        const imgData = g.createImageData(160, 160);
+        const d = imgData.data;
+        const alpha = Math.round((bucket / 100) * 24);
+
+        let seed = 2468135;
+        for (let i = 0; i < d.length; i += 4) {
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const val = (seed >>> 24) & 255;
+          d[i] = val; d[i + 1] = val; d[i + 2] = val; d[i + 3] = alpha;
+        }
+        g.putImageData(imgData, 0, 0);
+        grainCache[bucket] = tile;
+        return tile;
+      }
+
+      function wrapTextJP(ctx, text, maxWidth) {
+        if (!text) return [];
+        const rawLines = String(text).split(/\r?\n/);
+        const result = [];
+        const noStartChars = '、。，．・：；？！）」』】〉》〕］｝ー〜';
+
+        rawLines.forEach(p => {
+          if (!p) return;
+          let line = '';
+          for (let i = 0; i < p.length; i++) {
+            const ch = p[i];
+            const candidate = line + ch;
+            if (ctx.measureText(candidate).width > maxWidth && line.length > 0) {
+              if (noStartChars.includes(ch) && line.length > 1) {
+                result.push(candidate);
+                line = '';
+              } else {
+                result.push(line);
+                line = ch;
+              }
+            } else {
+              line = candidate;
+            }
+          }
+          if (line) result.push(line);
+        });
+        return result;
+      }
+
+      function fillTrackedText(ctx, str, x, y, tracking) {
+        if (!tracking) {
+          ctx.fillText(str, x, y);
+          return;
+        }
+        let cx = x;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str[i];
+          ctx.fillText(ch, cx, y);
+          cx += ctx.measureText(ch).width + tracking;
+        }
+      }
+
+      function truncateToWidth(ctx, str, maxW) {
+        if (!str) return '';
+        if (ctx.measureText(str).width <= maxW) return str;
+        let s = str;
+        while (s.length > 1 && ctx.measureText(s + '…').width > maxW) {
+          s = s.slice(0, -1);
+        }
+        return s + '…';
+      }
+
+      // 伝統的な朱印・落款（角印）ベクター描画（1〜4文字を自動レイアウト）
+      function drawVermilionSeal(ctx, text, x, y, size, color) {
+        const clean = Array.from(String(text || '').trim()).slice(0, 4);
+        if (clean.length === 0) return;
+
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = Math.max(1.8, size * 0.06);
+        ctx.strokeRect(x, y, size, size);
+
+        ctx.lineWidth = Math.max(0.8, size * 0.022);
+        ctx.strokeRect(x + 3, y + 3, size - 6, size - 6);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const mincho = "'Shippori Mincho', serif";
+
+        if (clean.length === 1) {
+          ctx.font = `700 ${Math.round(size * 0.56)}px ${mincho}`;
+          ctx.fillText(clean[0], x + size / 2, y + size / 2 + 1);
+        } else if (clean.length === 2) {
+          ctx.font = `700 ${Math.round(size * 0.36)}px ${mincho}`;
+          ctx.fillText(clean[0], x + size / 2, y + size * 0.31);
+          ctx.fillText(clean[1], x + size / 2, y + size * 0.70);
+        } else {
+          // 3〜4文字：伝統的な右列（上→下）→左列（上→下）の2×2組版
+          const c4 = clean.length === 3 ? [clean[0], clean[1], clean[2], '印'] : clean;
+          ctx.font = `700 ${Math.round(size * 0.32)}px ${mincho}`;
+          ctx.fillText(c4[0], x + size * 0.70, y + size * 0.31);
+          ctx.fillText(c4[1], x + size * 0.70, y + size * 0.70);
+          ctx.fillText(c4[2], x + size * 0.30, y + size * 0.31);
+          ctx.fillText(c4[3], x + size * 0.30, y + size * 0.70);
+        }
+        ctx.restore();
+      }
+
+      function renderGuidelinesSheet(canvas, ratioCfg, scaleFactor = 1, showTrialOverlay = false) {
+        const W = ratioCfg.width;
+        const H = ratioCfg.height;
+        canvas.width = Math.round(W * scaleFactor);
+        canvas.height = Math.round(H * scaleFactor);
+
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(scaleFactor, scaleFactor);
+
+        const theme = THEMES[state.themeId] || THEMES.shirogane;
+        const titleFont = state.fontMood === 'mincho' ? "'Shippori Mincho', serif" : "'Noto Sans JP', sans-serif";
+        const sansFont = "'Noto Sans JP', sans-serif";
+        const monoFont = "'DM Mono', 'Noto Sans JP', monospace";
+
+        const ratioId = ratioCfg.id;
+        const isNote = ratioId === 'note_header';
+        const isWide = ratioId === 'x_16_9';
+        const isSquare = ratioId === 'coconala_1_1';
+        const isVertical = ratioId === 'mobile_9_16';
+
+        const U = isNote ? 0.76 : isWide ? 1.05 : isSquare ? 0.96 : 0.95;
+        const margin = isNote ? 42 : isWide ? 68 : isSquare ? 60 : 56;
+
+        // 1. Base Paper & Washi Grain
+        ctx.fillStyle = theme.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const grainTile = getPaperGrainTile(state.paperGrain ?? 35);
+        if (grainTile) {
+          const pat = ctx.createPattern(grainTile, 'repeat');
+          if (pat) {
+            ctx.fillStyle = pat;
+            ctx.fillRect(0, 0, W, H);
+          }
+        }
+
+        // 2. Decorative Border (Identical to HAKU)
+        if (state.borderStyle !== 'none') {
+          const frameInset = Math.round(margin * 0.46);
+          const fw = W - frameInset * 2;
+          const fh = H - frameInset * 2;
+
+          ctx.strokeStyle = theme.hairline;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(frameInset, frameInset, fw, fh);
+
+          if (state.borderStyle === 'double') {
+            ctx.strokeStyle = theme.strongLine;
+            ctx.lineWidth = 0.85;
+            ctx.strokeRect(frameInset + 5, frameInset + 5, fw - 10, fh - 10);
+
+            const cLen = Math.round(16 * U);
+            ctx.strokeStyle = theme.accent;
+            ctx.lineWidth = 2;
+            [
+              [frameInset, frameInset, 1, 1],
+              [W - frameInset, frameInset, -1, 1],
+              [frameInset, H - frameInset, 1, -1],
+              [W - frameInset, H - frameInset, -1, -1]
+            ].forEach(([px, py, dx, dy]) => {
+              ctx.beginPath();
+              ctx.moveTo(px, py + dy * cLen);
+              ctx.lineTo(px, py);
+              ctx.lineTo(px + dx * cLen, py);
+              ctx.stroke();
+            });
+          }
+        }
+
+        const innerX = margin;
+        const innerW = W - margin * 2;
+        let curY = margin;
+
+        // 3. Header + Vermilion Seal + Badge
+        const sealSize = Math.round((isNote ? 46 : 54) * U);
+        let rightReservedW = 0;
+
+        if (state.showSeal && state.sealText && state.sealText.trim()) {
+          const sx = innerX + innerW - sealSize;
+          drawVermilionSeal(ctx, state.sealText, sx, curY, sealSize, theme.sealColor);
+          rightReservedW += sealSize + Math.round(16 * U);
+        }
+
+        if (state.badgeLabel && state.badgeLabel.trim()) {
+          const bFont = Math.round(11.5 * U);
+          ctx.font = `600 ${bFont}px ${sansFont}`;
+          const bStr = state.badgeLabel.trim();
+          const bw = ctx.measureText(bStr).width + Math.round(26 * U);
+          const bh = Math.round(28 * U);
+          const bx = innerX + innerW - rightReservedW - bw;
+          const by = curY + Math.round(4 * U);
+
+          ctx.fillStyle = theme.accent;
+          ctx.fillRect(bx, by, bw, bh);
+          ctx.strokeStyle = theme.accent;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(bx - 2.5, by - 2.5, bw + 5, bh + 5);
+
+          ctx.fillStyle = theme.badgeInk;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(bStr, bx + bw / 2, by + bh / 2 + 0.5);
+          ctx.textAlign = 'left';
+          rightReservedW += bw + Math.round(18 * U);
+        }
+
+        const overlineSize = Math.round(12 * U);
+        const mainTitleSize = Math.round((isNote ? 27 : isVertical ? 32 : 34) * U);
+        const subTitleSize = Math.round(13 * U);
+
+        if (state.docHeading) {
+          ctx.font = `500 ${overlineSize}px ${monoFont}`;
+          ctx.fillStyle = theme.accent;
+          ctx.textBaseline = 'top';
+          ctx.textAlign = 'left';
+          fillTrackedText(ctx, state.docHeading.toUpperCase(), innerX, curY, 1.4);
+          curY += overlineSize + Math.round(5 * U);
+        }
+
+        ctx.font = `600 ${mainTitleSize}px ${titleFont}`;
+        ctx.fillStyle = theme.ink;
+        ctx.textBaseline = 'top';
+        const maxTitleW = Math.max(200, innerW - rightReservedW);
+        fillTrackedText(ctx, truncateToWidth(ctx, state.brandTitle || 'ご依頼ガイドライン', maxTitleW), innerX, curY, 0.6);
+        curY += Math.round(mainTitleSize * 1.24);
+
+        if (state.brandSubtitle) {
+          ctx.font = `400 ${subTitleSize}px ${sansFont}`;
+          ctx.fillStyle = theme.subInk;
+          ctx.fillText(truncateToWidth(ctx, state.brandSubtitle, innerW - (state.showSeal ? sealSize + 16 : 0)), innerX, curY);
+          curY += subTitleSize + Math.round(11 * U);
+        } else {
+          curY += Math.round(8 * U);
+        }
+
+        // Double Editorial Rule
+        ctx.strokeStyle = theme.strongLine;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(innerX, curY);
+        ctx.lineTo(innerX + innerW, curY);
+        ctx.stroke();
+
+        ctx.strokeStyle = theme.hairline;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(innerX, curY + 4);
+        ctx.lineTo(innerX + innerW, curY + 4);
+        ctx.stroke();
+
+        curY += Math.round((isNote ? 14 : 20) * U);
+
+        // Reserve Bottom Anchor Bar
+        const footerH = Math.round((isNote ? 30 : 44) * U);
+        const bottomAnchorTopY = H - margin - footerH;
+        const bodyAvailH = Math.max(120, bottomAnchorTopY - curY - Math.round(10 * U));
+
+        // 4. ASPECT-SPECIFIC BODY TYPESETTING
+        const reqLines = state.showTemplateBox
+          ? String(state.requestItems || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 4)
+          : [];
+
+        if (isWide) {
+          // 16:9 Wide: Left Column (Permissions + DM Hearing Box) | Right Column (Numbered Clauses)
+          const colGap = Math.round(38 * U);
+          const leftW = Math.round(innerW * 0.45);
+          const rightW = innerW - leftW - colGap;
+          const rightX = innerX + leftW + colGap;
+
+          const reqReserveH = reqLines.length > 0 ? Math.round((46 + reqLines.length * 22) * U) : 0;
+          const permAvailH = bodyAvailH - reqReserveH - (reqReserveH > 0 ? Math.round(14 * U) : 0);
+
+          const permEndY = drawPermissionsSection(ctx, innerX, curY, leftW, permAvailH, 1, false, theme, sansFont, monoFont, U);
+          if (reqLines.length > 0 && permEndY < bottomAnchorTopY - Math.round(54 * U)) {
+            drawRequestBox(ctx, innerX, permEndY + Math.round(12 * U), leftW, bottomAnchorTopY - permEndY - Math.round(20 * U), reqLines, false, theme, sansFont, monoFont, U);
+          }
+
+          // Vertical Hairline Separator
+          ctx.strokeStyle = theme.hairline;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(innerX + leftW + colGap / 2, curY);
+          ctx.lineTo(innerX + leftW + colGap / 2, bottomAnchorTopY - Math.round(10 * U));
+          ctx.stroke();
+
+          drawClausesSection(ctx, rightX, curY, rightW, bodyAvailH, 1, false, theme, titleFont, sansFont, monoFont, U);
+        } else if (isSquare) {
+          // 1:1 Square: Top 2-col Permissions -> Middle 2-col Clauses -> Bottom 2-col Request Box
+          const reqReserveH = reqLines.length > 0 ? Math.round(92 * U) : 0;
+          const mainH = bodyAvailH - reqReserveH - (reqReserveH > 0 ? Math.round(14 * U) : 0);
+          const permH = Math.round(mainH * 0.44);
+
+          const pEnd = drawPermissionsSection(ctx, innerX, curY, innerW, permH, 2, false, theme, sansFont, monoFont, U);
+          const cStart = pEnd + Math.round(16 * U);
+          const cAvail = (bottomAnchorTopY - reqReserveH - Math.round(18 * U)) - cStart;
+          const cEnd = drawClausesSection(ctx, innerX, cStart, innerW, cAvail, 2, false, theme, titleFont, sansFont, monoFont, U);
+
+          if (reqLines.length > 0 && cEnd < bottomAnchorTopY - Math.round(52 * U)) {
+            drawRequestBox(ctx, innerX, cEnd + Math.round(12 * U), innerW, bottomAnchorTopY - cEnd - Math.round(18 * U), reqLines, true, theme, sansFont, monoFont, U);
+          }
+        } else if (isVertical) {
+          // 9:16 Vertical Mobile Catalog: Stacked Sections with Generous Margins
+          const reqReserveH = reqLines.length > 0 ? Math.round((56 + reqLines.length * 25) * U) : 0;
+          const mainH = bodyAvailH - reqReserveH - (reqReserveH > 0 ? Math.round(18 * U) : 0);
+          const permH = Math.round(mainH * 0.42);
+
+          const pEnd = drawPermissionsSection(ctx, innerX, curY, innerW, permH, 1, false, theme, sansFont, monoFont, U);
+          const cStart = pEnd + Math.round(20 * U);
+          const cAvail = (bottomAnchorTopY - reqReserveH - Math.round(22 * U)) - cStart;
+          const cEnd = drawClausesSection(ctx, innerX, cStart, innerW, cAvail, 1, false, theme, titleFont, sansFont, monoFont, U);
+
+          if (reqLines.length > 0 && cEnd < bottomAnchorTopY - Math.round(60 * U)) {
+            drawRequestBox(ctx, innerX, cEnd + Math.round(16 * U), innerW, bottomAnchorTopY - cEnd - Math.round(22 * U), reqLines, false, theme, sansFont, monoFont, U);
+          }
+        } else {
+          // 1.91:1 note Header Compact Spread
+          const colGap = Math.round(28 * U);
+          const leftW = Math.round(innerW * 0.46);
+          const rightW = innerW - leftW - colGap;
+          drawPermissionsSection(ctx, innerX, curY, leftW, bodyAvailH, 1, true, theme, sansFont, monoFont, U);
+          drawClausesSection(ctx, innerX + leftW + colGap, curY, rightW, bodyAvailH, 1, true, theme, titleFont, sansFont, monoFont, U);
+        }
+
+        // 5. Bottom Agreement & Contact Anchor Bar
+        const barY = bottomAnchorTopY;
+        ctx.strokeStyle = theme.strongLine;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(innerX, barY);
+        ctx.lineTo(innerX + innerW, barY);
+        ctx.stroke();
+
+        const footFont = Math.round(11 * U);
+        const textBaseY = H - margin - Math.round(4 * U);
+        ctx.textBaseline = 'bottom';
+
+        let contactW = 0;
+        if (state.contactId) {
+          ctx.font = `500 ${footFont}px ${monoFont}`;
+          ctx.fillStyle = theme.ink;
+          ctx.textAlign = 'right';
+          const cTxt = truncateToWidth(ctx, state.contactId, innerW * 0.42);
+          ctx.fillText(cTxt, innerX + innerW, textBaseY);
+          contactW = ctx.measureText(cTxt).width + 20;
+          ctx.textAlign = 'left';
+        }
+
+        if (state.agreementNote) {
+          ctx.font = `400 ${footFont}px ${sansFont}`;
+          ctx.fillStyle = theme.subInk;
+          const agreeStr = '※ ' + state.agreementNote.trim();
+          ctx.fillText(truncateToWidth(ctx, agreeStr, Math.max(120, innerW - contactW)), innerX, textBaseY);
+        }
+
+        // 6. Studio Credit Watermark
+        if (!isPro || !state.hideWatermark) {
+          ctx.font = `400 ${Math.max(9, Math.round(9.5 * U))}px ${monoFont}`;
+          ctx.fillStyle = theme.mutedInk;
+          ctx.textBaseline = 'bottom';
+          ctx.textAlign = 'right';
+          ctx.fillText('DESIGNED WITH NORI STUDIO', W - Math.round(margin * 0.5), H - Math.round(margin * 0.16));
+          ctx.textAlign = 'left';
+        }
+
+        // 7. Subtle Trial Overlay if Previewing Locked PRO Options
+        if (showTrialOverlay && isUsingLockedProOption()) {
+          ctx.save();
+          ctx.translate(W / 2, H / 2);
+          ctx.rotate(-Math.PI / 9);
+          ctx.font = `500 ${Math.round(24 * U)}px ${monoFont}`;
+          ctx.fillStyle = theme.dark ? 'rgba(255,255,255,0.08)' : 'rgba(24,24,27,0.07)';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          for (let oy = -H; oy <= H; oy += Math.round(155 * U)) {
+            ctx.fillText('NORI PRO PREVIEW  —  UNLOCK VIA PASSCODE', 0, oy);
+          }
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
+
+      function drawPermissionsSection(ctx, x, startY, w, availH, cols, compact, theme, sansFont, monoFont, U) {
+        let y = startY;
+        const secFont = Math.round(10.5 * U);
+        ctx.font = `500 ${secFont}px ${monoFont}`;
+        ctx.fillStyle = theme.mutedInk;
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'left';
+        fillTrackedText(ctx, 'PERMISSIONS  /  利用範囲・禁止事項（OK・要相談・NG）', x, y, 1.0);
+        y += secFont + Math.round(8 * U);
+
+        const maxItems = compact ? 5 : 8;
+        const list = (state.permissions || []).slice(0, maxItems);
+        if (list.length === 0) return y;
+
+        const rows = Math.ceil(list.length / cols);
+        const gapX = Math.round(14 * U);
+        const gapY = Math.round((compact ? 6 : 8) * U);
+        const cellW = Math.floor((w - gapX * (cols - 1)) / cols);
+        const remH = Math.max(60, availH - (y - startY));
+        const rawCellH = Math.floor((remH - gapY * (rows - 1)) / rows);
+        const cellH = Math.min(Math.round((compact ? 46 : 58) * U), Math.max(Math.round(36 * U), rawCellH));
+        const showSubNote = cellH >= Math.round(46 * U);
+
+        list.forEach((p, idx) => {
+          const c = idx % cols;
+          const r = Math.floor(idx / cols);
+          const cx = x + c * (cellW + gapX);
+          const cy = y + r * (cellH + gapY);
+
+          ctx.fillStyle = theme.surface;
+          ctx.fillRect(cx, cy, cellW, cellH);
+          ctx.strokeStyle = theme.hairline;
+          ctx.lineWidth = 0.9;
+          ctx.strokeRect(cx, cy, cellW, cellH);
+
+          const stColor = p.status === 'ok' ? theme.okInk : p.status === 'consult' ? theme.consultInk : theme.ngInk;
+          const stSym = p.status === 'ok' ? '◯' : p.status === 'consult' ? '△' : '✕';
+
+          // Left Accent Bar & Status Symbol Box
+          ctx.fillStyle = stColor;
+          ctx.fillRect(cx, cy, 3.5, cellH);
+
+          const badgeW = Math.round(32 * U);
+          ctx.font = `700 ${Math.round(14.5 * U)}px ${sansFont}`;
+          ctx.fillStyle = stColor;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(stSym, cx + badgeW / 2 + 2, cy + cellH / 2);
+
+          ctx.textAlign = 'left';
+          const textX = cx + badgeW + Math.round(6 * U);
+          const maxTextW = cellW - badgeW - Math.round(14 * U);
+          const lblSize = Math.round((compact ? 12 : 13) * U);
+
+          if (showSubNote && p.note && p.note.trim()) {
+            ctx.font = `600 ${lblSize}px ${sansFont}`;
+            ctx.fillStyle = theme.ink;
+            ctx.textBaseline = 'top';
+            ctx.fillText(truncateToWidth(ctx, p.label, maxTextW), textX, cy + Math.round(8 * U));
+
+            ctx.font = `400 ${Math.round(10.5 * U)}px ${sansFont}`;
+            ctx.fillStyle = theme.subInk;
+            ctx.fillText(truncateToWidth(ctx, p.note.trim(), maxTextW), textX, cy + Math.round(8 * U) + lblSize + Math.round(4 * U));
+          } else {
+            ctx.font = `600 ${lblSize}px ${sansFont}`;
+            ctx.fillStyle = theme.ink;
+            ctx.textBaseline = 'middle';
+            ctx.fillText(truncateToWidth(ctx, p.label, maxTextW), textX, cy + cellH / 2);
+          }
+        });
+
+        return y + rows * cellH + (rows - 1) * gapY;
+      }
+
+      function drawClausesSection(ctx, x, startY, w, availH, cols, compact, theme, titleFont, sansFont, monoFont, U) {
+        let y = startY;
+        const secFont = Math.round(10.5 * U);
+        ctx.font = `500 ${secFont}px ${monoFont}`;
+        ctx.fillStyle = theme.mutedInk;
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'left';
+        fillTrackedText(ctx, 'TERMS & CONDITIONS  /  お取引規約・重要事項', x, y, 1.0);
+        y += secFont + Math.round(9 * U);
+
+        const limit = compact ? 4 : 6;
+        const list = (state.clauses || []).slice(0, limit);
+        if (list.length === 0) return y;
+
+        const rows = Math.ceil(list.length / cols);
+        const gapX = Math.round(24 * U);
+        const colW = Math.floor((w - gapX * (cols - 1)) / cols);
+        const remH = Math.max(80, availH - (y - startY));
+        const slotH = Math.floor(remH / rows);
+
+        const density = list.length >= 5 || slotH < Math.round(96 * U) ? 0.9 : 1.0;
+        const headSize = Math.round((compact ? 14 : 15.5) * U * density);
+        const bodySize = Math.round((compact ? 11 : 12) * U * density);
+        const lineH = Math.round(bodySize * 1.48);
+
+        let maxEndY = y;
+
+        list.forEach((cl, idx) => {
+          const c = idx % cols;
+          const r = Math.floor(idx / cols);
+          const cx = x + c * (colW + gapX);
+          const cy = y + r * slotH;
+
+          // Clause Number Tag + Heading
+          ctx.font = `500 ${Math.round(12 * U)}px ${monoFont}`;
+          ctx.fillStyle = theme.accent;
+          ctx.textBaseline = 'top';
+          const numStr = `0${idx + 1}.`;
+          ctx.fillText(numStr, cx, cy + 2);
+          const numW = ctx.measureText(numStr).width + Math.round(7 * U);
+
+          ctx.font = `600 ${headSize}px ${titleFont}`;
+          ctx.fillStyle = theme.ink;
+          ctx.fillText(truncateToWidth(ctx, cl.title || '', colW - numW), cx + numW, cy);
+
+          let by = cy + headSize + Math.round(6 * U);
+          const maxBodyH = Math.max(lineH, slotH - headSize - Math.round(18 * U));
+          const maxLines = Math.max(1, Math.min(compact ? 2 : 4, Math.floor(maxBodyH / lineH)));
+
+          ctx.font = `400 ${bodySize}px ${sansFont}`;
+          ctx.fillStyle = theme.subInk;
+          const wrapped = wrapTextJP(ctx, cl.body || '', colW);
+          wrapped.slice(0, maxLines).forEach((ln, li) => {
+            const textToDraw = (li === maxLines - 1 && wrapped.length > maxLines)
+              ? truncateToWidth(ctx, ln + '…', colW)
+              : ln;
+            ctx.fillText(textToDraw, cx, by);
+            by += lineH;
+          });
+
+          const dividerY = Math.min(cy + slotH - Math.round(6 * U), by + Math.round(6 * U));
+          ctx.strokeStyle = theme.hairline;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(cx, dividerY);
+          ctx.lineTo(cx + colW, dividerY);
+          ctx.stroke();
+
+          if (dividerY > maxEndY) maxEndY = dividerY;
+        });
+
+        return maxEndY;
+      }
+
+      function drawRequestBox(ctx, x, y, w, maxH, lines, twoCol, theme, sansFont, monoFont, U) {
+        const padX = Math.round(14 * U);
+        const padY = Math.round(10 * U);
+        const headH = Math.round(18 * U);
+        const rowH = Math.round(20 * U);
+        const cols = twoCol ? 2 : 1;
+        const rows = Math.ceil(lines.length / cols);
+        const boxH = Math.min(maxH, padY * 2 + headH + rows * rowH);
+
+        ctx.fillStyle = theme.accentSoft;
+        ctx.fillRect(x, y, w, boxH);
+        ctx.strokeStyle = theme.hairline;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, w, boxH);
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(x, y, 3.5, boxH);
+
+        ctx.font = `600 ${Math.round(10.5 * U)}px ${monoFont}`;
+        ctx.fillStyle = theme.accent;
+        ctx.textBaseline = 'top';
+        ctx.textAlign = 'left';
+        ctx.fillText('REQUEST TEMPLATE  /  ご依頼時にお伝えいただきたい事項', x + padX, y + padY);
+
+        const colGap = Math.round(18 * U);
+        const cellW = (w - padX * 2 - colGap * (cols - 1)) / cols;
+        ctx.font = `400 ${Math.round(11.5 * U)}px ${sansFont}`;
+        ctx.fillStyle = theme.ink;
+
+        lines.forEach((ln, i) => {
+          const c = i % cols;
+          const r = Math.floor(i / cols);
+          const ly = y + padY + headH + r * rowH;
+          if (ly + rowH <= y + boxH + 4) {
+            ctx.fillText(truncateToWidth(ctx, ln, cellW), x + padX + c * (cellW + colGap), ly);
+          }
+        });
+      }
+
+      function updateLivePreviewCanvas() {
+        const canvas = document.getElementById('previewCanvas');
+        const stage = document.getElementById('canvasStage');
+        const ratio = ASPECT_RATIOS[state.ratioId] || ASPECT_RATIOS.x_16_9;
+        const theme = THEMES[state.themeId] || THEMES.shirogane;
+
+        document.getElementById('lblSpecResolution').textContent = `${ratio.width} × ${ratio.height} px`;
+        document.getElementById('lblSpecTheme').textContent = `${theme.name} — ${theme.roman}`;
+
+        const trialBadge = document.getElementById('badgeProTrial');
+        trialBadge.classList.toggle('hidden', !isUsingLockedProOption());
+
+        renderGuidelinesSheet(canvas, ratio, 1.25, true);
+
+        const pad = 52;
+        const availW = Math.max(260, stage.clientWidth - pad);
+        const availH = Math.max(260, stage.clientHeight - pad);
+
+        if (state.zoomMode === 'fit') {
+          const fitScale = Math.min(availW / ratio.width, availH / ratio.height, 1);
+          canvas.style.width = `${Math.round(ratio.width * fitScale)}px`;
+          canvas.style.height = `${Math.round(ratio.height * fitScale)}px`;
+        } else {
+          const largeScale = ratio.width > 1500 ? 0.78 : 0.92;
+          canvas.style.width = `${Math.round(ratio.width * largeScale)}px`;
+          canvas.style.height = `${Math.round(ratio.height * largeScale)}px`;
+        }
+      }
+
+      /* =========================================================================
+         EXPORT & MODAL HANDLERS
+         ========================================================================= */
+
+      function downloadHighResRatio(ratioCfg, suffix = '') {
+        const offscreen = document.createElement('canvas');
+        const exportScale = ratioCfg.width >= 1920 ? 1.5 : 2.0;
+        renderGuidelinesSheet(offscreen, ratioCfg, exportScale, false);
+
+        offscreen.toBlob((blob) => {
+          if (!blob) {
+            showToast('画像の書き出しに失敗しました');
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+          link.href = url;
+          link.download = `NORI_${state.themeId}_${ratioCfg.id}${suffix}_${stamp}.png`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 3000);
+        }, 'image/png');
+      }
+
+      function handleSingleExport() {
+        if (isUsingLockedProOption()) {
+          openProModal();
+          showToast('選択中の装丁テーマ・媒体比率・5条項以上の出力はPRO機能です');
+          return;
+        }
+        const ratio = ASPECT_RATIOS[state.ratioId] || ASPECT_RATIOS.x_16_9;
+        downloadHighResRatio(ratio);
+        showToast(`高解像度PNG（${ratio.name}）を書き出しました`);
+      }
+
+      function handleBatchAllFourExport() {
+        if (!isPro) {
+          openProModal();
+          showToast('全4サイズ一括書き出しはPROパスコード解除でご利用いただけます');
+          return;
+        }
+        const ratios = Object.values(ASPECT_RATIOS);
+        showToast('全4媒体サイズの高解像度PNGを順番に書き出しています...');
+        ratios.forEach((r, idx) => {
+          setTimeout(() => {
+            downloadHighResRatio(r, `_0${idx + 1}`);
+          }, idx * 420);
+        });
+      }
+
+      function openProModal() {
+        document.getElementById('lblPasscodeError').classList.add('hidden');
+        document.getElementById('inpPasscode').value = '';
+        refreshProIndicators();
+        const modal = document.getElementById('proModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (!isPro) {
+          setTimeout(() => document.getElementById('inpPasscode').focus(), 50);
+        }
+      }
+
+      function closeProModal() {
+        const modal = document.getElementById('proModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      async function openShareModal() {
+        const modal = document.getElementById('shareModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        document.getElementById('inpGeneratedUrl').value = '同意確認URLを生成中...';
+        const url = await buildAgreementUrl();
+        document.getElementById('inpGeneratedUrl').value = url;
+        document.getElementById('txtPlainDmTemplate').value = buildPlainDmText(false);
+      }
+
+      function closeShareModal() {
+        const modal = document.getElementById('shareModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function loadIndustryTemplate(key) {
+        const tpl = INDUSTRY_TEMPLATES[key];
+        if (!tpl) return;
+        state.docHeading = tpl.docHeading;
+        state.brandTitle = tpl.brandTitle;
+        state.brandSubtitle = tpl.brandSubtitle;
+        state.badgeLabel = tpl.badgeLabel;
+        state.contactId = tpl.contactId;
+        state.sealText = tpl.sealText;
+        state.agreementNote = tpl.agreementNote;
+        state.permissions = JSON.parse(JSON.stringify(tpl.permissions));
+        state.clauses = JSON.parse(JSON.stringify(tpl.clauses));
+        state.requestItems = tpl.requestItems;
+
+        syncFormControls();
+        mutateAndRender();
+        showToast('業種別ガイドライン雛形を読み込みました');
+      }
+
+      function bindEvents() {
+        // Tabs
+        document.querySelectorAll('.nori-tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.nori-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            const targetId = tab.dataset.tab;
+            document.querySelectorAll('.tab-pane').forEach(p => {
+              p.classList.toggle('hidden', p.id !== targetId);
+            });
+          });
+        });
+
+        // Presets & Wizard
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => loadIndustryTemplate(btn.dataset.preset));
+        });
+        document.getElementById('btnRunWizard').addEventListener('click', applyWizardConditions);
+
+        // Text Inputs
+        const bindInp = (id, key) => {
+          document.getElementById(id).addEventListener('input', (e) => {
+            state[key] = e.target.value;
+            mutateAndRender();
+          });
+        };
+        bindInp('inpDocHeading', 'docHeading');
+        bindInp('inpBrandTitle', 'brandTitle');
+        bindInp('inpBrandSubtitle', 'brandSubtitle');
+        bindInp('inpBadgeLabel', 'badgeLabel');
+        bindInp('inpContactId', 'contactId');
+        bindInp('inpAgreementNote', 'agreementNote');
+        bindInp('inpRequestItems', 'requestItems');
+        bindInp('inpSealText', 'sealText');
+
+        document.getElementById('chkShowTemplateBox').addEventListener('change', (e) => {
+          state.showTemplateBox = e.target.checked;
+          mutateAndRender();
+        });
+        document.getElementById('chkShowSeal').addEventListener('change', (e) => {
+          state.showSeal = e.target.checked;
+          mutateAndRender();
+        });
+
+        // Add Permission / Add Clause
+        document.getElementById('btnAddPerm').addEventListener('click', () => {
+          if (state.permissions.length >= 8) {
+            showToast('美しい余白を保つため許諾項目は最大8件までです');
+            return;
+          }
+          state.permissions.push({ status: 'ok', label: '新規の利用条件項目', note: '補足説明を入力' });
+          renderPermissionEditor();
+          mutateAndRender();
+        });
+
+        document.getElementById('btnAddClause').addEventListener('click', () => {
+          if (state.clauses.length >= 6) {
+            showToast('規約条項は最大6条まで登録できます');
+            return;
+          }
+          state.clauses.push({ title: '追加のお取引規定', body: 'ここにお取引上のルールや免責事項を記載します。' });
+          renderClauseEditor();
+          mutateAndRender();
+          if (!isPro && state.clauses.length > 4) {
+            showToast('5条以上の試用プレビュー中です（画像出力時にPRO解除が必要です）');
+          }
+        });
+
+        // Design Tab Controls
+        document.querySelectorAll('.font-mood-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.fontMood = btn.dataset.font;
+            syncFormControls();
+            mutateAndRender();
+          });
+        });
+
+        document.getElementById('selBorderStyle').addEventListener('change', (e) => {
+          state.borderStyle = e.target.value;
+          mutateAndRender();
+        });
+
+        document.getElementById('rngPaperGrain').addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          state.paperGrain = val;
+          document.getElementById('lblGrainVal').textContent = `${val}%`;
+          mutateAndRender();
+        });
+
+        document.getElementById('chkHideWatermark').addEventListener('change', (e) => {
+          if (!isPro) {
+            e.target.checked = false;
+            openProModal();
+            showToast('クレジット刻印の非表示はPRO解除で有効になります');
+            return;
+          }
+          state.hideWatermark = e.target.checked;
+          mutateAndRender();
+        });
+
+        // Zoom
+        const btnFit = document.getElementById('btnZoomFit');
+        const btnLarge = document.getElementById('btnZoomLarge');
+        btnFit.addEventListener('click', () => {
+          state.zoomMode = 'fit';
+          btnFit.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-zinc-900 text-white font-medium whitespace-nowrap';
+          btnLarge.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-white text-zinc-700 border border-zinc-300 hover:border-zinc-700 whitespace-nowrap';
+          scheduleRender();
+        });
+        btnLarge.addEventListener('click', () => {
+          state.zoomMode = 'large';
+          btnLarge.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-zinc-900 text-white font-medium whitespace-nowrap';
+          btnFit.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-white text-zinc-700 border border-zinc-300 hover:border-zinc-700 whitespace-nowrap';
+          scheduleRender();
+        });
+
+        // JSON Save / Load (PRO) & Reset
+        document.getElementById('btnSaveJson').addEventListener('click', () => {
+          if (!isPro) {
+            openProModal();
+            showToast('JSONプロジェクト保存はPRO版で解放されます');
+            return;
+          }
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `NORI_guidelines_${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('規約データをJSON保存しました');
+        });
+
+        document.getElementById('inputLoadJson').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (!isPro) {
+            openProModal();
+            showToast('JSON読込はPRO版で解放されます');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              if (parsed && Array.isArray(parsed.clauses)) {
+                state = Object.assign({}, state, parsed);
+                syncFormControls();
+                mutateAndRender();
+                showToast('プロジェクトデータを復元しました');
+              } else {
+                showToast('対応していないJSON形式です');
+              }
+            } catch (err) {
+              showToast('ファイルの読み込みに失敗しました');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('btnReset').addEventListener('click', () => {
+          showConfirm(
+            'ガイドラインの初期化',
+            '現在の入力データを初期テンプレート状態へ戻します。よろしいですか？',
+            () => {
+              state.themeId = 'shirogane';
+              state.ratioId = 'x_16_9';
+              loadIndustryTemplate('illust');
+              showToast('初期状態にリセットしました');
+            }
+          );
+        });
+
+        // Share & Agreement URL Modal
+        document.getElementById('btnOpenShareModal').addEventListener('click', openShareModal);
+        document.getElementById('btnCloseShareModal').addEventListener('click', closeShareModal);
+        document.getElementById('shareModal').addEventListener('click', (e) => {
+          if (e.target.id === 'shareModal') closeShareModal();
+        });
+
+        document.getElementById('btnCopyAgreementUrl').addEventListener('click', () => {
+          if (THEMES[state.themeId] && THEMES[state.themeId].pro && !isPro) {
+            closeShareModal();
+            openProModal();
+            showToast('PRO装丁テーマを適用した同意URLの発行にはPRO解除が必要です');
+            return;
+          }
+          const url = document.getElementById('inpGeneratedUrl').value;
+          copyToClipboard(url);
+          showToast('同意確認付きWeb規約URLをコピーしました！');
+        });
+
+        document.getElementById('btnCopyPlainTemplate').addEventListener('click', () => {
+          copyToClipboard(document.getElementById('txtPlainDmTemplate').value);
+          showToast('テキスト版ガイドライン＆依頼テンプレをコピーしました');
+        });
+
+        document.getElementById('btnPreviewAgreementPage').addEventListener('click', () => {
+          closeShareModal();
+          backupBeforeViewer = JSON.parse(JSON.stringify(state));
+          isTestingViewer = true;
+          document.body.classList.add('is-client-viewer');
+          document.getElementById('viewerTestReturnBanner').classList.remove('hidden');
+          renderClientViewerCard(JSON.parse(packAgreementPayload()));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('btnExitViewerTest').addEventListener('click', () => {
+          isTestingViewer = false;
+          if (backupBeforeViewer) state = backupBeforeViewer;
+          document.body.classList.remove('is-client-viewer');
+          document.getElementById('viewerTestReturnBanner').classList.add('hidden');
+          scheduleRender();
+        });
+
+        // Export & PRO Modal
+        document.getElementById('btnExportPng').addEventListener('click', handleSingleExport);
+        document.getElementById('btnBatchExportTop').addEventListener('click', handleBatchAllFourExport);
+        document.getElementById('btnBatchExportPanel').addEventListener('click', handleBatchAllFourExport);
+
+        document.getElementById('btnOpenProModal').addEventListener('click', openProModal);
+        document.getElementById('btnCloseProModal').addEventListener('click', closeProModal);
+        document.getElementById('proModal').addEventListener('click', (e) => {
+          if (e.target.id === 'proModal') closeProModal();
+        });
+
+        const attemptUnlock = () => {
+          const val = (document.getElementById('inpPasscode').value || '').trim().toUpperCase();
+          if (VALID_PASSCODES.has(val)) {
+            document.getElementById('lblPasscodeError').classList.add('hidden');
+            unlockProLicense();
+            closeProModal();
+            showToast('PROライセンスが認証され、全8装丁・一括出力・最大6条項が解放されました');
+          } else {
+            document.getElementById('lblPasscodeError').classList.remove('hidden');
+          }
+        };
+
+        document.getElementById('btnSubmitPasscode').addEventListener('click', attemptUnlock);
+        document.getElementById('inpPasscode').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') attemptUnlock();
+        });
+
+        window.addEventListener('resize', () => {
+          if (!document.body.classList.contains('is-client-viewer')) scheduleRender();
+        });
+      }
+
+      /* =========================================================================
+         BOOT
+         ========================================================================= */
+
+      window.addEventListener('DOMContentLoaded', async () => {
+        isPro = loadProStatus();
+
+        if (window.location.hash && window.location.hash.startsWith('#g=')) {
+          try {
+            const sharedData = await decodeAgreementHash(window.location.hash);
+            if (sharedData && sharedData.v === 1) {
+              document.body.classList.add('is-client-viewer');
+              document.title = `${sharedData.bt || 'ご依頼ガイドライン'}｜規 — NORI`;
+              renderClientViewerCard(sharedData);
+              return;
+            }
+          } catch (e) {}
+        }
+
+        restoreState();
+        refreshProIndicators();
+        bindEvents();
+        syncFormControls();
+
+        scheduleRender();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => {
+            scheduleRender();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
