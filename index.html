@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>規 — NORI｜ご依頼ガイドライン・利用規約設計室</title>
   <meta name="description" content="個人依頼の利用範囲（OK/NG）・修正規定・キャンセル条件・AI学習禁止などを1枚の端正な和モダン規約シート＆同意確認URLに組版。登録不要・ブラウザ完結のデジタル文具。" />
   <link
@@ -124,6 +124,7 @@
       color: #71717A;
       transition: color 0.15s ease;
       white-space: nowrap;
+      cursor: pointer;
     }
     .nori-tab:hover {
       color: #18181B;
@@ -165,6 +166,8 @@
     #previewCanvas {
       box-shadow: 0 18px 46px -12px rgba(24, 24, 27, 0.22), 0 2px 6px -1px rgba(24, 24, 27, 0.08);
       transition: width 0.18s ease, height 0.18s ease;
+      display: block;
+      max-width: 100%;
     }
 
     /* クライアント同意確認専用ビューアモード */
@@ -181,15 +184,15 @@
     }
   </style>
 </head>
-<body class="lg:h-screen lg:overflow-hidden flex flex-col">
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col">
 
   <!-- ==================== TOP STUDIO ACTION BAR ==================== -->
-  <header id="studioHeader" class="min-h-[52px] bg-[#FAF9F6] border-b border-[#E2DFD9] px-3 sm:px-4 py-1.5 flex items-center justify-between gap-2 shrink-0 z-20 sticky top-0">
+  <header id="studioHeader" class="min-h-[52px] bg-[#FAF9F6] border-b border-[#E2DFD9] px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-1.5 shrink-0 z-30 sticky top-0">
     <!-- Left: Brand Mark (ポータルサイトへ戻る導線付き) -->
-    <a href="https://creativela-portal.creativela.workers.dev/" title="CreativeLA トップへ戻る" class="flex items-center gap-2 min-w-0 group">
-      <div class="w-6 h-6 bg-zinc-900 group-hover:bg-[#B53324] text-[#FAF9F6] font-mincho text-xs flex items-center justify-center rounded-[2px] tracking-widest shrink-0 transition">規</div>
+    <a href="https://creativela-portal.creativela.workers.dev/" title="CreativeLA トップへ戻る" class="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink-0 group">
+      <div class="w-7 h-7 bg-zinc-900 group-hover:bg-[#B53324] text-[#FAF9F6] font-mincho text-xs flex items-center justify-center rounded-[2px] tracking-widest shrink-0 transition">規</div>
       <div class="flex items-baseline gap-2 min-w-0">
-        <span class="font-mincho font-semibold text-sm tracking-[0.14em] text-zinc-900 whitespace-nowrap">規 — NORI</span>
+        <span class="font-mincho font-semibold text-xs sm:text-sm tracking-[0.08em] sm:tracking-[0.14em] text-zinc-900 whitespace-nowrap">規<span class="hidden sm:inline"> — NORI</span></span>
         <span class="hidden xl:inline-block text-[11px] text-zinc-500 border-l border-zinc-300 pl-2.5 tracking-wider whitespace-nowrap">ご依頼ガイドライン・利用規約設計室</span>
       </div>
     </a>
@@ -198,34 +201,34 @@
     <div id="topRatioPills" class="hidden md:flex items-center bg-[#EFECE6] p-0.5 rounded-[4px] border border-[#DFDCD5]"></div>
 
     <!-- Right: Actions -->
-    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
       <a href="#previewSection" class="lg:hidden inline-flex items-center text-[11px] font-medium text-zinc-700 bg-[#EFECE6] border border-[#DFDCD5] px-2 py-1.5 rounded-[3px] whitespace-nowrap">
-        プレビュー ↓
+        確認↓
       </a>
 
-      <button id="btnOpenShareModal" type="button" class="inline-flex items-center gap-1 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-[#B53324]/40 bg-[#FDF6F5] text-[#96271B] hover:bg-[#B53324] hover:text-white whitespace-nowrap transition" title="クライアント同意確認URLの発行・DM依頼テンプレートのコピー">
-        <span>同意URL・DM文</span>
+      <button id="btnOpenShareModal" type="button" class="inline-flex items-center gap-1 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-[#B53324]/40 bg-[#FDF6F5] text-[#96271B] hover:bg-[#B53324] hover:text-white whitespace-nowrap transition cursor-pointer" title="クライアント同意確認URLの発行・DM依頼テンプレートのコピー">
+        <span>同意<span class="hidden sm:inline">URL・DM文</span></span>
       </button>
 
-      <button id="btnReset" type="button" title="初期状態にリセット" class="text-[11px] text-zinc-500 hover:text-zinc-900 px-1.5 sm:px-2 py-1.5 rounded-[3px] whitespace-nowrap transition">
+      <button id="btnReset" type="button" title="初期状態にリセット" class="hidden sm:inline-block text-[11px] text-zinc-500 hover:text-zinc-900 px-2 py-1.5 rounded-[3px] whitespace-nowrap transition cursor-pointer">
         初期化
       </button>
 
       <div class="h-4 w-[1px] bg-zinc-300 hidden sm:block"></div>
 
-      <button id="btnOpenProModal" type="button" class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-zinc-300 bg-white text-zinc-800 hover:border-zinc-800 whitespace-nowrap transition">
+      <button id="btnOpenProModal" type="button" class="inline-flex items-center gap-1 sm:gap-1.5 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-zinc-300 bg-white text-zinc-800 hover:border-zinc-800 whitespace-nowrap transition cursor-pointer">
         <span id="proBadgeDot" class="w-1.5 h-1.5 rounded-full bg-amber-700 shrink-0"></span>
-        <span id="proBadgeText">PRO解除</span>
+        <span id="proBadgeText">PRO</span>
       </button>
 
-      <button id="btnBatchExportTop" type="button" title="全4サイズ一括書き出し (PRO)" class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1.5 rounded-[3px] border border-zinc-800 text-zinc-900 bg-white hover:bg-zinc-100 whitespace-nowrap transition">
+      <button id="btnBatchExportTop" type="button" title="全4サイズ一括書き出し (PRO)" class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1.5 rounded-[3px] border border-zinc-800 text-zinc-900 bg-white hover:bg-zinc-100 whitespace-nowrap transition cursor-pointer">
         <span>全4サイズ一括</span>
         <span id="topBatchProTag" class="text-[9px] font-mono px-1 py-0.2 bg-zinc-900 text-white rounded-[2px]">PRO</span>
       </button>
 
-      <button id="btnExportPng" type="button" class="bg-zinc-900 hover:bg-zinc-800 text-[#FAF9F6] text-[11px] sm:text-xs font-medium px-2.5 sm:px-3.5 py-1.5 rounded-[3px] inline-flex items-center gap-1.5 whitespace-nowrap transition">
-        <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>PNG出力</span>
+      <button id="btnExportPng" type="button" class="bg-zinc-900 hover:bg-zinc-800 text-[#FAF9F6] text-[11px] sm:text-xs font-medium px-2.5 sm:px-3.5 py-1.5 rounded-[3px] inline-flex items-center gap-1 whitespace-nowrap transition cursor-pointer">
+        <svg class="w-3.5 h-3.5 shrink-0 hidden sm:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>PNG<span class="hidden sm:inline">出力</span></span>
       </button>
     </div>
   </header>
@@ -248,7 +251,7 @@
       </nav>
 
       <!-- Scrollable Inspector Body -->
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
+      <div class="flex-1 lg:overflow-y-auto p-4 sm:p-5 space-y-6">
 
         <!-- ==================== TAB 1: 基本・かんたん生成 ==================== -->
         <div id="tab-basic" class="tab-pane space-y-6">
@@ -257,19 +260,19 @@
           <section class="space-y-2.5">
             <span class="nori-label mb-0">業種別ガイドライン雛形（ワンクリック読込）</span>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              <button type="button" data-preset="illust" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition">
+              <button type="button" data-preset="illust" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition cursor-pointer">
                 <span class="block text-[11.5px] font-semibold text-zinc-900">イラスト・Live2D規約</span>
                 <span class="block text-[10px] text-zinc-500 mt-0.5">著作権・AI学習禁止・商用範囲</span>
               </button>
-              <button type="button" data-preset="design" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition">
+              <button type="button" data-preset="design" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition cursor-pointer">
                 <span class="block text-[11.5px] font-semibold text-zinc-900">デザイン・動画・Web制作</span>
                 <span class="block text-[10px] text-zinc-500 mt-0.5">修正回数・元データ・キャンセル</span>
               </button>
-              <button type="button" data-preset="writing" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition">
+              <button type="button" data-preset="writing" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition cursor-pointer">
                 <span class="block text-[11.5px] font-semibold text-zinc-900">文章・シナリオ・鑑定相談</span>
                 <span class="block text-[10px] text-zinc-500 mt-0.5">秘密保持・クレジット・免責規定</span>
               </button>
-              <button type="button" data-preset="craft" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition">
+              <button type="button" data-preset="craft" class="preset-btn text-left px-2.5 py-2 border border-[#DFDCD5] bg-white hover:border-zinc-800 rounded-[3px] transition cursor-pointer">
                 <span class="block text-[11.5px] font-semibold text-zinc-900">ハンドメイド・オーダー物販</span>
                 <span class="block text-[10px] text-zinc-500 mt-0.5">返品交換・個体差・発送ポリシー</span>
               </button>
@@ -283,7 +286,7 @@
               <p class="text-[10.5px] text-zinc-500 mt-0.5">条件を選んでボタンを押すと、角の立たない丁寧な規約条項・許諾表へ一括反映します</p>
             </div>
 
-            <div class="grid grid-cols-2 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div>
                 <label class="block text-[10.5px] font-medium text-zinc-600 mb-0.5">お支払いタイミング</label>
                 <select id="wizPayment" class="nori-input text-xs py-1">
@@ -318,7 +321,7 @@
             </div>
 
             <div class="flex justify-end pt-0.5">
-              <button id="btnRunWizard" type="button" class="bg-zinc-900 hover:bg-zinc-800 text-white text-[11.5px] font-medium px-3.5 py-1.5 rounded-[3px] transition">
+              <button id="btnRunWizard" type="button" class="w-full sm:w-auto bg-zinc-900 hover:bg-zinc-800 text-white text-[11.5px] font-medium px-3.5 py-2 sm:py-1.5 rounded-[3px] transition cursor-pointer">
                 この条件で丁寧な規約文を生成して反映
               </button>
             </div>
@@ -373,7 +376,7 @@
                 <h3 class="text-xs font-semibold text-zinc-900 tracking-wider">利用範囲・禁止事項マトリクス（◯ / △ / ✕）</h3>
                 <p class="text-[10.5px] text-zinc-500 mt-0.5">依頼者が最も迷いやすい使用範囲を一目で誤解なく伝えます（最大8項目）</p>
               </div>
-              <button id="btnAddPerm" type="button" class="text-[11px] font-medium bg-zinc-900 text-white hover:bg-zinc-800 px-2.5 py-1 rounded-[3px] shrink-0 whitespace-nowrap transition">
+              <button id="btnAddPerm" type="button" class="text-[11px] font-medium bg-zinc-900 text-white hover:bg-zinc-800 px-2.5 py-1 rounded-[3px] shrink-0 whitespace-nowrap transition cursor-pointer">
                 ＋ 項目追加
               </button>
             </div>
@@ -392,7 +395,7 @@
                 <h3 class="text-xs font-semibold text-zinc-900 tracking-wider">重要規約・お取引条件（条項リスト）</h3>
                 <p class="text-[10.5px] text-zinc-500 mt-0.5">無料版は4条項まで・PRO版は最大6条項まで組版できます</p>
               </div>
-              <button id="btnAddClause" type="button" class="text-[11px] font-medium bg-zinc-900 text-white hover:bg-zinc-800 px-2.5 py-1 rounded-[3px] shrink-0 whitespace-nowrap transition">
+              <button id="btnAddClause" type="button" class="text-[11px] font-medium bg-zinc-900 text-white hover:bg-zinc-800 px-2.5 py-1 rounded-[3px] shrink-0 whitespace-nowrap transition cursor-pointer">
                 ＋ 条項追加
               </button>
             </div>
@@ -409,7 +412,8 @@
               </label>
             </div>
             <p class="text-[11px] text-zinc-500">改行区切りで入力すると、画像内の案内枠および「DMコピペ用テンプレート・同意URL」に自動連動します。</p>
-            https://note.com/masa_ai25/n/n95f4eff7c66d?sub_rt=share_pw
+            <textarea id="inpRequestItems" rows="4" class="nori-input text-xs leading-relaxed" placeholder="① ご希望のメニュー・使用用途（商用有無）&#10;② ご希望納期・ご予算の目安&#10;③ 参考資料・キャラクターやイメージ詳細&#10;④ 制作実績としての公開可否（公開時期の希望）"></textarea>
+          </section>
 
         </div>
 
@@ -454,10 +458,10 @@
             <div>
               <label class="nori-label">書体ムード</label>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-font="mincho" class="font-mood-btn py-2 px-3 text-xs border rounded-[3px] font-mincho transition">
+                <button type="button" data-font="mincho" class="font-mood-btn py-2 px-3 text-xs border rounded-[3px] font-mincho transition cursor-pointer">
                   明朝モダン（品格）
                 </button>
-                <button type="button" data-font="gothic" class="font-mood-btn py-2 px-3 text-xs border rounded-[3px] transition">
+                <button type="button" data-font="gothic" class="font-mood-btn py-2 px-3 text-xs border rounded-[3px] transition cursor-pointer">
                   ゴシック端正（明快）
                 </button>
               </div>
@@ -490,13 +494,13 @@
                 <input type="checkbox" id="chkHideWatermark" class="accent-zinc-900" />
               </label>
 
-              <button id="btnBatchExportPanel" type="button" class="w-full py-2.5 px-3 border border-zinc-900 bg-white hover:bg-zinc-900 hover:text-white text-zinc-900 text-xs font-medium rounded-[3px] flex items-center justify-center gap-2 transition">
+              <button id="btnBatchExportPanel" type="button" class="w-full py-2.5 px-3 border border-zinc-900 bg-white hover:bg-zinc-900 hover:text-white text-zinc-900 text-xs font-medium rounded-[3px] flex items-center justify-center gap-2 transition cursor-pointer">
                 <span>全4サイズ（X・正方形・縦長・note）一括書き出し</span>
                 <span class="text-[9.5px] font-mono px-1.5 py-0.5 bg-zinc-200 text-zinc-900 rounded-[2px]">PRO</span>
               </button>
 
               <div class="grid grid-cols-2 gap-2">
-                <button id="btnSaveJson" type="button" class="py-2 px-3 border border-[#DFDCD5] bg-white hover:border-zinc-700 text-xs font-medium text-zinc-800 rounded-[3px] transition">
+                <button id="btnSaveJson" type="button" class="py-2 px-3 border border-[#DFDCD5] bg-white hover:border-zinc-700 text-xs font-medium text-zinc-800 rounded-[3px] transition cursor-pointer">
                   JSON保存 (PRO)
                 </button>
                 <label class="py-2 px-3 border border-[#DFDCD5] bg-white hover:border-zinc-700 text-xs font-medium text-zinc-800 rounded-[3px] text-center cursor-pointer transition">
@@ -504,6 +508,10 @@
                   <input type="file" id="inputLoadJson" accept=".json,application/json" class="hidden" />
                 </label>
               </div>
+
+              <button id="btnResetMobile" type="button" class="sm:hidden w-full py-2 border border-[#DFDCD5] bg-white text-xs text-zinc-600 rounded-[3px] cursor-pointer">
+                入力内容を初期状態にリセット
+              </button>
             </div>
 
             <!-- Privacy Notice -->
@@ -518,27 +526,27 @@
     </aside>
 
     <!-- RIGHT LIVE HIGH-DPI CANVAS PREVIEW -->
-    <main id="previewSection" class="flex-1 studio-canvas-area flex flex-col overflow-hidden min-h-[430px]">
+    <main id="previewSection" class="flex-1 studio-canvas-area flex flex-col lg:overflow-hidden min-h-[380px]">
 
       <!-- Quiet Canvas Spec & Zoom Control Strip -->
-      <div class="h-10 px-4 bg-[#FAF9F6]/85 backdrop-blur-sm border-b border-black/5 flex items-center justify-between shrink-0 z-10">
+      <div class="h-10 px-3 sm:px-4 bg-[#FAF9F6]/85 backdrop-blur-sm border-b border-black/5 flex items-center justify-between shrink-0 z-10">
         <div class="flex items-center gap-2 text-[11px] text-zinc-600 overflow-hidden">
           <span id="lblSpecResolution" class="font-mono-num font-medium text-zinc-900 whitespace-nowrap">1920 × 1080 px</span>
           <span class="text-zinc-300">|</span>
           <span id="lblSpecTheme" class="truncate">白銀 — SHIROGANE</span>
           <span id="badgeProTrial" class="hidden ml-1.5 text-[10px] bg-amber-900 text-amber-50 px-2 py-0.5 rounded-[2px] shrink-0">
-            PRO試用プレビュー中
+            PRO試用中
           </span>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btnZoomFit" type="button" class="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-zinc-900 text-white font-medium whitespace-nowrap">全体表示</button>
-          <button id="btnZoomLarge" type="button" class="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-white text-zinc-700 border border-zinc-300 hover:border-zinc-700 whitespace-nowrap">拡大検版</button>
+          <button id="btnZoomFit" type="button" class="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-zinc-900 text-white font-medium whitespace-nowrap cursor-pointer">全体表示</button>
+          <button id="btnZoomLarge" type="button" class="text-[11px] px-2.5 py-0.5 rounded-[2px] bg-white text-zinc-700 border border-zinc-300 hover:border-zinc-700 whitespace-nowrap cursor-pointer">拡大検版</button>
         </div>
       </div>
 
       <!-- Canvas Scrollable Stage -->
-      <div id="canvasStage" class="flex-1 overflow-auto flex items-center justify-center p-5 sm:p-9">
+      <div id="canvasStage" class="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-9 min-h-[320px]">
         <canvas id="previewCanvas" class="bg-white"></canvas>
       </div>
 
@@ -549,7 +557,7 @@
   <div id="clientViewerRoot" class="hidden min-h-screen py-8 px-4 sm:px-6">
     <div id="viewerTestReturnBanner" class="hidden max-w-2xl mx-auto mb-4 bg-zinc-900 text-white px-4 py-2.5 rounded-[4px] flex items-center justify-between text-xs shadow-md">
       <span>依頼者（クライアント）が開いたときの同意確認ページをテスト表示中です</span>
-      <button id="btnExitViewerTest" type="button" class="px-3 py-1 bg-white text-zinc-900 font-semibold rounded-[3px]">← 設計室に戻る</button>
+      <button id="btnExitViewerTest" type="button" class="px-3 py-1 bg-white text-zinc-900 font-semibold rounded-[3px] cursor-pointer">← 設計室に戻る</button>
     </div>
 
     <article id="viewerCard" class="max-w-2xl mx-auto border shadow-xl p-6 sm:p-10 space-y-7 rounded-[3px]">
@@ -559,13 +567,13 @@
 
   <!-- ==================== SHARE URL & DM TEMPLATE MODAL ==================== -->
   <div id="shareModal" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#FAF9F6] border border-[#D6D3CD] rounded-[4px] max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+    <div class="bg-[#FAF9F6] border border-[#D6D3CD] rounded-[4px] max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3">
         <div>
           <span class="text-[10px] font-mono-num tracking-widest uppercase text-[#B53324] font-medium">CLIENT AGREEMENT &amp; DM TEMPLATE</span>
           <h2 class="font-mincho font-semibold text-base sm:text-lg text-zinc-900 mt-0.5">同意確認付きWeb規約URL ＆ DM依頼テンプレ</h2>
         </div>
-        <button id="btnCloseShareModal" type="button" class="text-zinc-400 hover:text-zinc-900 p-1">✕</button>
+        <button id="btnCloseShareModal" type="button" class="text-zinc-400 hover:text-zinc-900 p-1 cursor-pointer">✕</button>
       </div>
 
       <!-- 1. Agreement Web URL -->
@@ -580,10 +588,10 @@
         </p>
         <input type="text" id="inpGeneratedUrl" readonly class="nori-input font-mono-num text-[11px] bg-[#FAF9F6]" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button id="btnCopyAgreementUrl" type="button" class="py-2 px-3 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-[3px] transition">
+          <button id="btnCopyAgreementUrl" type="button" class="py-2 px-3 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-[3px] transition cursor-pointer">
             同意確認URLをコピー
           </button>
-          <button id="btnPreviewAgreementPage" type="button" class="py-2 px-3 border border-zinc-400 bg-white hover:border-zinc-900 text-zinc-900 text-xs font-medium rounded-[3px] transition">
+          <button id="btnPreviewAgreementPage" type="button" class="py-2 px-3 border border-zinc-400 bg-white hover:border-zinc-900 text-zinc-900 text-xs font-medium rounded-[3px] transition cursor-pointer">
             依頼者側の画面をテスト表示
           </button>
         </div>
@@ -593,7 +601,7 @@
       <div class="bg-white border border-[#E2DFD9] rounded-[3px] p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="text-xs font-semibold text-zinc-900">② note・ココナラ・X固定に貼れるテキスト版テンプレ</span>
-          <button id="btnCopyPlainTemplate" type="button" class="text-[11px] font-medium text-[#B53324] underline hover:opacity-80">テキスト全文をコピー</button>
+          <button id="btnCopyPlainTemplate" type="button" class="text-[11px] font-medium text-[#B53324] underline hover:opacity-80 cursor-pointer">テキスト全文をコピー</button>
         </div>
         <textarea id="txtPlainDmTemplate" rows="6" readonly class="nori-input text-[11px] leading-relaxed bg-[#FAF9F6]"></textarea>
       </div>
@@ -602,7 +610,7 @@
 
   <!-- ==================== PRO PASSCODE & NOTE PURCHASE MODAL ==================== -->
   <div id="proModal" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
-    <div class="bg-[#FAF9F6] border border-[#D6D3CD] rounded-[4px] max-w-md w-full p-6 shadow-2xl space-y-5">
+    <div class="bg-[#FAF9F6] border border-[#D6D3CD] rounded-[4px] max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div>
           <div class="flex items-center gap-2">
@@ -613,7 +621,7 @@
             買い切りパスコード（またはCreativeLA全ツール共通パス）を入力すると、『箔 — HAKU』とお揃いの全8種装丁・一括出力・クレジット消去が永続解放されます。
           </p>
         </div>
-        <button id="btnCloseProModal" type="button" class="text-zinc-400 hover:text-zinc-900 p-1">✕</button>
+        <button id="btnCloseProModal" type="button" class="text-zinc-400 hover:text-zinc-900 p-1 cursor-pointer">✕</button>
       </div>
 
       <div class="bg-white border border-[#E2DFD9] rounded-[3px] p-3.5 space-y-2">
@@ -633,7 +641,7 @@
 
       <div id="proUnlockFormArea" class="space-y-4">
         <a id="btnPurchaseNoteModal" href="https://note.com/masa_ai25/n/n95f4eff7c66d?sub_rt=share_pw" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium rounded-[3px] flex items-center justify-center gap-2 transition">
-          <span>PRO版パスコードを入手（note）</span>
+          <span>『規 — NORI』PRO版パスコードを入手（note）</span>
           <span>↗</span>
         </a>
 
@@ -641,7 +649,7 @@
           <label class="nori-label">購入済みパスコードを入力して解除</label>
           <div class="flex gap-2">
             <input type="text" id="inpPasscode" class="nori-input font-mono-num tracking-wider uppercase" placeholder="NORI-XXXX-XXXX" autocomplete="off" />
-            <button id="btnSubmitPasscode" type="button" class="bg-zinc-800 hover:bg-zinc-950 text-white text-xs font-medium px-4 py-2 rounded-[3px] shrink-0 transition">
+            <button id="btnSubmitPasscode" type="button" class="bg-zinc-800 hover:bg-zinc-950 text-white text-xs font-medium px-4 py-2 rounded-[3px] shrink-0 transition cursor-pointer">
               認証する
             </button>
           </div>
@@ -658,14 +666,14 @@
       <h3 id="confirmTitle" class="font-mincho font-semibold text-sm text-zinc-900">確認</h3>
       <p id="confirmBody" class="text-xs text-zinc-600 leading-relaxed"></p>
       <div class="flex justify-end gap-2 pt-1">
-        <button id="btnConfirmCancel" type="button" class="px-3 py-1.5 text-xs text-zinc-700 bg-white border border-zinc-300 rounded-[3px] hover:border-zinc-600">キャンセル</button>
-        <button id="btnConfirmAccept" type="button" class="px-3.5 py-1.5 text-xs text-white bg-zinc-900 rounded-[3px] hover:bg-zinc-800">実行する</button>
+        <button id="btnConfirmCancel" type="button" class="px-3 py-1.5 text-xs text-zinc-700 bg-white border border-zinc-300 rounded-[3px] hover:border-zinc-600 cursor-pointer">キャンセル</button>
+        <button id="btnConfirmAccept" type="button" class="px-3.5 py-1.5 text-xs text-white bg-zinc-900 rounded-[3px] hover:bg-zinc-800 cursor-pointer">実行する</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== QUIET TOAST NOTIFICATION ==================== -->
-  <div id="noriToast" class="fixed bottom-5 right-5 z-50 bg-zinc-900 text-[#FAF9F6] text-xs px-4 py-2.5 rounded-[3px] shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  <div id="noriToast" class="fixed bottom-5 right-4 left-4 sm:left-auto sm:right-5 z-50 bg-zinc-900 text-[#FAF9F6] text-xs px-4 py-2.5 rounded-[3px] shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 text-center sm:text-left"></div>
 
   <script>
     (function () {
@@ -965,15 +973,15 @@
 
         if (isPro) {
           dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-700 shrink-0';
-          txt.textContent = 'PRO認証済';
-          btn.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-emerald-700/40 bg-emerald-50/70 text-emerald-950 whitespace-nowrap transition';
+          txt.textContent = 'PRO済';
+          btn.className = 'inline-flex items-center gap-1 sm:gap-1.5 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-emerald-700/40 bg-emerald-50/70 text-emerald-950 whitespace-nowrap transition cursor-pointer';
           unlockedBanner.classList.remove('hidden');
           formArea.classList.add('hidden');
           if (topBatchTag) topBatchTag.classList.add('hidden');
         } else {
           dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-700 shrink-0';
-          txt.textContent = 'PRO解除';
-          btn.className = 'inline-flex items-center gap-1.5 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-zinc-300 bg-white text-zinc-800 hover:border-zinc-800 whitespace-nowrap transition';
+          txt.textContent = 'PRO';
+          btn.className = 'inline-flex items-center gap-1 sm:gap-1.5 text-[11px] font-medium px-2 sm:px-2.5 py-1.5 rounded-[3px] border border-zinc-300 bg-white text-zinc-800 hover:border-zinc-800 whitespace-nowrap transition cursor-pointer';
           unlockedBanner.classList.add('hidden');
           formArea.classList.remove('hidden');
           if (topBatchTag) topBatchTag.classList.remove('hidden');
@@ -1029,7 +1037,6 @@
         state.clauses[0] = { title: 'お支払い・着手時期', body: payMap[pay] };
         state.clauses[1] = { title: '修正・リテイク規定', body: revMap[rev] };
 
-        // Update Commercial & AI permissions automatically
         const comPerm = com === 'included'
           ? { status: 'ok', label: '商用利用・収益化活動でのご使用', note: '基本料金の範囲内で追加費用なくご利用いただけます' }
           : com === 'extra'
@@ -1306,7 +1313,7 @@
           const createPill = (compact) => {
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = `${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1 text-[11.5px]'} rounded-[3px] font-medium inline-flex items-center gap-1 transition whitespace-nowrap ${
+            btn.className = `${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1 text-[11.5px]'} rounded-[3px] font-medium inline-flex items-center gap-1 transition whitespace-nowrap cursor-pointer ${
               active ? 'bg-zinc-900 text-[#FAF9F6] shadow-sm' : 'text-zinc-600 hover:text-zinc-900 hover:bg-white/60'
             }`;
             btn.innerHTML = `
@@ -1341,7 +1348,7 @@
                 <option value="ng" ${item.status === 'ng' ? 'selected' : ''}>✕ 禁止 (NG)</option>
               </select>
               <input type="text" data-field="label" value="${escapeHtml(item.label)}" placeholder="項目（例：SNSアイコン利用）" class="nori-input text-xs font-medium flex-1 min-w-0" />
-              <button type="button" data-del="1" class="text-zinc-400 hover:text-red-700 text-xs px-1.5 shrink-0">×</button>
+              <button type="button" data-del="1" class="text-zinc-400 hover:text-red-700 text-xs px-1.5 shrink-0 cursor-pointer">×</button>
             </div>
             <div>
               <input type="text" data-field="note" value="${escapeHtml(item.note || '')}" placeholder="補足条件（例：クレジット任意 / 事前相談・+50%）" class="nori-input text-[11.5px] text-zinc-600" />
@@ -1387,9 +1394,9 @@
                 ${isProSlot ? '<span class="text-[9px] px-1 bg-amber-900 text-white rounded-[2px]">PRO出力枠</span>' : ''}
               </span>
               <div class="flex items-center gap-2">
-                <button type="button" data-move="-1" class="text-zinc-400 hover:text-zinc-900 text-xs px-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
-                <button type="button" data-move="1" class="text-zinc-400 hover:text-zinc-900 text-xs px-1" ${idx === state.clauses.length - 1 ? 'disabled' : ''}>↓</button>
-                <button type="button" data-del="1" class="text-zinc-400 hover:text-red-700 text-[11px] px-1">削除</button>
+                <button type="button" data-move="-1" class="text-zinc-400 hover:text-zinc-900 text-xs px-1 cursor-pointer" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button type="button" data-move="1" class="text-zinc-400 hover:text-zinc-900 text-xs px-1 cursor-pointer" ${idx === state.clauses.length - 1 ? 'disabled' : ''}>↓</button>
+                <button type="button" data-del="1" class="text-zinc-400 hover:text-red-700 text-[11px] px-1 cursor-pointer">削除</button>
               </div>
             </div>
             <input type="text" data-field="title" value="${escapeHtml(cl.title)}" placeholder="条項見出し（例：修正・リテイク規定）" class="nori-input text-xs font-semibold" />
@@ -1438,7 +1445,7 @@
           const locked = t.pro && !isPro;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `p-2.5 border rounded-[3px] text-left flex items-start gap-2.5 transition ${
+          btn.className = `p-2.5 border rounded-[3px] text-left flex items-start gap-2.5 transition cursor-pointer ${
             active ? 'border-zinc-900 ring-1 ring-zinc-900 bg-white' : 'border-[#DFDCD5] bg-white hover:border-zinc-500'
           }`;
           btn.innerHTML = `
@@ -1479,7 +1486,7 @@
 
         document.querySelectorAll('.font-mood-btn').forEach(b => {
           const active = b.dataset.font === state.fontMood;
-          b.className = `font-mood-btn py-2 px-3 text-xs border rounded-[3px] transition ${
+          b.className = `font-mood-btn py-2 px-3 text-xs border rounded-[3px] transition cursor-pointer ${
             b.dataset.font === 'mincho' ? 'font-mincho' : ''
           } ${active ? 'border-zinc-900 bg-zinc-900 text-white font-medium' : 'border-[#DFDCD5] bg-white text-zinc-700 hover:border-zinc-500'}`;
         });
@@ -1585,7 +1592,6 @@
         return s + '…';
       }
 
-      // 伝統的な朱印・落款（角印）ベクター描画（1〜4文字を自動レイアウト）
       function drawVermilionSeal(ctx, text, x, y, size, color) {
         const clean = Array.from(String(text || '').trim()).slice(0, 4);
         if (clean.length === 0) return;
@@ -1611,7 +1617,6 @@
           ctx.fillText(clean[0], x + size / 2, y + size * 0.31);
           ctx.fillText(clean[1], x + size / 2, y + size * 0.70);
         } else {
-          // 3〜4文字：伝統的な右列（上→下）→左列（上→下）の2×2組版
           const c4 = clean.length === 3 ? [clean[0], clean[1], clean[2], '印'] : clean;
           ctx.font = `700 ${Math.round(size * 0.32)}px ${mincho}`;
           ctx.fillText(c4[0], x + size * 0.70, y + size * 0.31);
@@ -1646,7 +1651,6 @@
         const U = isNote ? 0.76 : isWide ? 1.05 : isSquare ? 0.96 : 0.95;
         const margin = isNote ? 42 : isWide ? 68 : isSquare ? 60 : 56;
 
-        // 1. Base Paper & Washi Grain
         ctx.fillStyle = theme.bg;
         ctx.fillRect(0, 0, W, H);
 
@@ -1659,7 +1663,6 @@
           }
         }
 
-        // 2. Decorative Border (Identical to HAKU)
         if (state.borderStyle !== 'none') {
           const frameInset = Math.round(margin * 0.46);
           const fw = W - frameInset * 2;
@@ -1696,7 +1699,6 @@
         const innerW = W - margin * 2;
         let curY = margin;
 
-        // 3. Header + Vermilion Seal + Badge
         const sealSize = Math.round((isNote ? 46 : 54) * U);
         let rightReservedW = 0;
 
@@ -1758,7 +1760,6 @@
           curY += Math.round(8 * U);
         }
 
-        // Double Editorial Rule
         ctx.strokeStyle = theme.strongLine;
         ctx.lineWidth = 1.4;
         ctx.beginPath();
@@ -1775,18 +1776,15 @@
 
         curY += Math.round((isNote ? 14 : 20) * U);
 
-        // Reserve Bottom Anchor Bar
         const footerH = Math.round((isNote ? 30 : 44) * U);
         const bottomAnchorTopY = H - margin - footerH;
         const bodyAvailH = Math.max(120, bottomAnchorTopY - curY - Math.round(10 * U));
 
-        // 4. ASPECT-SPECIFIC BODY TYPESETTING
         const reqLines = state.showTemplateBox
           ? String(state.requestItems || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 4)
           : [];
 
         if (isWide) {
-          // 16:9 Wide: Left Column (Permissions + DM Hearing Box) | Right Column (Numbered Clauses)
           const colGap = Math.round(38 * U);
           const leftW = Math.round(innerW * 0.45);
           const rightW = innerW - leftW - colGap;
@@ -1800,7 +1798,6 @@
             drawRequestBox(ctx, innerX, permEndY + Math.round(12 * U), leftW, bottomAnchorTopY - permEndY - Math.round(20 * U), reqLines, false, theme, sansFont, monoFont, U);
           }
 
-          // Vertical Hairline Separator
           ctx.strokeStyle = theme.hairline;
           ctx.lineWidth = 1;
           ctx.beginPath();
@@ -1810,7 +1807,6 @@
 
           drawClausesSection(ctx, rightX, curY, rightW, bodyAvailH, 1, false, theme, titleFont, sansFont, monoFont, U);
         } else if (isSquare) {
-          // 1:1 Square: Top 2-col Permissions -> Middle 2-col Clauses -> Bottom 2-col Request Box
           const reqReserveH = reqLines.length > 0 ? Math.round(92 * U) : 0;
           const mainH = bodyAvailH - reqReserveH - (reqReserveH > 0 ? Math.round(14 * U) : 0);
           const permH = Math.round(mainH * 0.44);
@@ -1824,7 +1820,6 @@
             drawRequestBox(ctx, innerX, cEnd + Math.round(12 * U), innerW, bottomAnchorTopY - cEnd - Math.round(18 * U), reqLines, true, theme, sansFont, monoFont, U);
           }
         } else if (isVertical) {
-          // 9:16 Vertical Mobile Catalog: Stacked Sections with Generous Margins
           const reqReserveH = reqLines.length > 0 ? Math.round((56 + reqLines.length * 25) * U) : 0;
           const mainH = bodyAvailH - reqReserveH - (reqReserveH > 0 ? Math.round(18 * U) : 0);
           const permH = Math.round(mainH * 0.42);
@@ -1838,7 +1833,6 @@
             drawRequestBox(ctx, innerX, cEnd + Math.round(16 * U), innerW, bottomAnchorTopY - cEnd - Math.round(22 * U), reqLines, false, theme, sansFont, monoFont, U);
           }
         } else {
-          // 1.91:1 note Header Compact Spread
           const colGap = Math.round(28 * U);
           const leftW = Math.round(innerW * 0.46);
           const rightW = innerW - leftW - colGap;
@@ -1846,7 +1840,6 @@
           drawClausesSection(ctx, innerX + leftW + colGap, curY, rightW, bodyAvailH, 1, true, theme, titleFont, sansFont, monoFont, U);
         }
 
-        // 5. Bottom Agreement & Contact Anchor Bar
         const barY = bottomAnchorTopY;
         ctx.strokeStyle = theme.strongLine;
         ctx.lineWidth = 1;
@@ -1877,7 +1870,6 @@
           ctx.fillText(truncateToWidth(ctx, agreeStr, Math.max(120, innerW - contactW)), innerX, textBaseY);
         }
 
-        // 6. Studio Credit Watermark
         if (!isPro || !state.hideWatermark) {
           ctx.font = `400 ${Math.max(9, Math.round(9.5 * U))}px ${monoFont}`;
           ctx.fillStyle = theme.mutedInk;
@@ -1887,7 +1879,6 @@
           ctx.textAlign = 'left';
         }
 
-        // 7. Subtle Trial Overlay if Previewing Locked PRO Options
         if (showTrialOverlay && isUsingLockedProOption()) {
           ctx.save();
           ctx.translate(W / 2, H / 2);
@@ -1943,7 +1934,6 @@
           const stColor = p.status === 'ok' ? theme.okInk : p.status === 'consult' ? theme.consultInk : theme.ngInk;
           const stSym = p.status === 'ok' ? '◯' : p.status === 'consult' ? '△' : '✕';
 
-          // Left Accent Bar & Status Symbol Box
           ctx.fillStyle = stColor;
           ctx.fillRect(cx, cy, 3.5, cellH);
 
@@ -2012,7 +2002,6 @@
           const cx = x + c * (colW + gapX);
           const cy = y + r * slotH;
 
-          // Clause Number Tag + Heading
           ctx.font = `500 ${Math.round(12 * U)}px ${monoFont}`;
           ctx.fillStyle = theme.accent;
           ctx.textBaseline = 'top';
@@ -2105,9 +2094,10 @@
 
         renderGuidelinesSheet(canvas, ratio, 1.25, true);
 
-        const pad = 52;
+        const isMobile = window.innerWidth < 1024;
+        const pad = isMobile ? 28 : 52;
         const availW = Math.max(260, stage.clientWidth - pad);
-        const availH = Math.max(260, stage.clientHeight - pad);
+        const availH = isMobile ? 540 : Math.max(260, stage.clientHeight - pad);
 
         if (state.zoomMode === 'fit') {
           const fitScale = Math.min(availW / ratio.width, availH / ratio.height, 1);
@@ -2227,7 +2217,6 @@
       }
 
       function bindEvents() {
-        // Tabs
         document.querySelectorAll('.nori-tab').forEach(tab => {
           tab.addEventListener('click', () => {
             document.querySelectorAll('.nori-tab').forEach(t => t.classList.remove('active'));
@@ -2239,13 +2228,11 @@
           });
         });
 
-        // Presets & Wizard
         document.querySelectorAll('.preset-btn').forEach(btn => {
           btn.addEventListener('click', () => loadIndustryTemplate(btn.dataset.preset));
         });
         document.getElementById('btnRunWizard').addEventListener('click', applyWizardConditions);
 
-        // Text Inputs
         const bindInp = (id, key) => {
           document.getElementById(id).addEventListener('input', (e) => {
             state[key] = e.target.value;
@@ -2270,7 +2257,6 @@
           mutateAndRender();
         });
 
-        // Add Permission / Add Clause
         document.getElementById('btnAddPerm').addEventListener('click', () => {
           if (state.permissions.length >= 8) {
             showToast('美しい余白を保つため許諾項目は最大8件までです');
@@ -2294,7 +2280,6 @@
           }
         });
 
-        // Design Tab Controls
         document.querySelectorAll('.font-mood-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             state.fontMood = btn.dataset.font;
@@ -2326,23 +2311,21 @@
           mutateAndRender();
         });
 
-        // Zoom
         const btnFit = document.getElementById('btnZoomFit');
         const btnLarge = document.getElementById('btnZoomLarge');
         btnFit.addEventListener('click', () => {
           state.zoomMode = 'fit';
-          btnFit.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-zinc-900 text-white font-medium whitespace-nowrap';
-          btnLarge.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-white text-zinc-700 border border-zinc-300 hover:border-zinc-700 whitespace-nowrap';
+          btnFit.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-zinc-900 text-white font-medium whitespace-nowrap cursor-pointer';
+          btnLarge.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-white text-zinc-700 border border-zinc-300 hover:border-zinc-700 whitespace-nowrap cursor-pointer';
           scheduleRender();
         });
         btnLarge.addEventListener('click', () => {
           state.zoomMode = 'large';
-          btnLarge.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-zinc-900 text-white font-medium whitespace-nowrap';
-          btnFit.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-white text-zinc-700 border border-zinc-300 hover:border-zinc-700 whitespace-nowrap';
+          btnLarge.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-zinc-900 text-white font-medium whitespace-nowrap cursor-pointer';
+          btnFit.className = 'text-[11px] px-2.5 py-0.5 rounded-[2px] bg-white text-zinc-700 border border-zinc-300 hover:border-zinc-700 whitespace-nowrap cursor-pointer';
           scheduleRender();
         });
 
-        // JSON Save / Load (PRO) & Reset
         document.getElementById('btnSaveJson').addEventListener('click', () => {
           if (!isPro) {
             openProModal();
@@ -2389,7 +2372,7 @@
           reader.readAsText(file);
         });
 
-        document.getElementById('btnReset').addEventListener('click', () => {
+        const doResetAction = () => {
           showConfirm(
             'ガイドラインの初期化',
             '現在の入力データを初期テンプレート状態へ戻します。よろしいですか？',
@@ -2400,9 +2383,10 @@
               showToast('初期状態にリセットしました');
             }
           );
-        });
+        };
+        document.getElementById('btnReset').addEventListener('click', doResetAction);
+        document.getElementById('btnResetMobile').addEventListener('click', doResetAction);
 
-        // Share & Agreement URL Modal
         document.getElementById('btnOpenShareModal').addEventListener('click', openShareModal);
         document.getElementById('btnCloseShareModal').addEventListener('click', closeShareModal);
         document.getElementById('shareModal').addEventListener('click', (e) => {
@@ -2444,7 +2428,6 @@
           scheduleRender();
         });
 
-        // Export & PRO Modal
         document.getElementById('btnExportPng').addEventListener('click', handleSingleExport);
         document.getElementById('btnBatchExportTop').addEventListener('click', handleBatchAllFourExport);
         document.getElementById('btnBatchExportPanel').addEventListener('click', handleBatchAllFourExport);
